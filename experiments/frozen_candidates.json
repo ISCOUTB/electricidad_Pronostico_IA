@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-26",
+  "commit_hash": "7bf03c5a2efa4a13b8bab13944e57068c114ed3a",
+  "versions": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.1",
+    "pyyaml": "6.0.3"
+  },
+  "data": {
+    "train": {
+      "file": "data/processed/train.csv",
+      "sha256": "45f309bf99ae4c069c84506a29a979a48eaaecf9a4969b5d0a8b4af4335c975a",
+      "rows": 2892
+    },
+    "val": {
+      "file": "data/processed/val.csv",
+      "sha256": "c7c34a7f7e666697b8a0fc6fc84c6b65d51e1571da3cabf39bf140d1a4e2cc07",
+      "rows": 731
+    }
+  },
+  "selection_rule": "rho anual medio de 2023 y 2024 con igual peso, promediado entre semillas; tolerancia estricta de 0.02, preferir menos variables; parámetros congelados de semilla 42",
+  "candidates": {
+    "RF": {
+      "algorithm": "RF",
+      "feature_set": "S1",
+      "hyperparameters": {
+        "n_estimators": 200,
+        "min_samples_leaf": 10,
+        "max_features": 0.3,
+        "max_depth": 6
+      },
+      "target_form": "delta",
+      "criterion": "squared_error",
+      "loss": null
+    },
+    "HGB": {
+      "algorithm": "HGB",
+      "feature_set": "S1",
+      "hyperparameters": {
+        "min_samples_leaf": 10,
+        "max_leaf_nodes": 31,
+        "max_iter": 100,
+        "learning_rate": 0.03,
+        "l2_regularization": 0.0
+      },
+      "target_form": "delta",
+      "criterion": null,
+      "loss": "absolute_error"
+    }
+  }
+}

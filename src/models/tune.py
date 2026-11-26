@@ -49,6 +49,29 @@ def tune_target_form(
         loss=loss,
         random_state=random_state,
     )
+    return tune_estimator(
+        estimator=estimator,
+        X_train=X_train,
+        y_train=y_train,
+        persistence_column=persistence_column,
+        parameter_space=parameter_space,
+        n_iter=n_iter,
+        cv_splits=cv_splits,
+        random_state=random_state,
+    )
+
+
+def tune_estimator(
+    estimator: Any,
+    X_train: pd.DataFrame,
+    y_train: np.ndarray,
+    persistence_column: str,
+    parameter_space: dict[str, Any],
+    n_iter: int,
+    cv_splits: int,
+    random_state: int,
+) -> RandomizedSearchCV:
+    """Ajusta cualquier estimador compatible con el scorer relativo temporal."""
     search = RandomizedSearchCV(
         estimator=estimator,
         param_distributions=parameter_space,

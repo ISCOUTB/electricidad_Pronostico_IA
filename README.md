@@ -40,3 +40,15 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m src.models.study_target
 ```
+
+## Comparar modelos y ablaciones (solo train y val)
+
+```powershell
+.\.venv\Scripts\python.exe -m src.models.compare_models
+```
+
+## Generar reporte de comparacion (solo JSON del experimento)
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.report_compare
+```

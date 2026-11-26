@@ -6,7 +6,7 @@ from typing import Any
 
 import numpy as np
 from sklearn.base import BaseEstimator, RegressorMixin
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.utils.validation import check_is_fitted
 
 
@@ -116,6 +116,58 @@ class TargetFormRegressor(RegressorMixin, BaseEstimator):
             min_samples_leaf=self.min_samples_leaf,
             l2_regularization=self.l2_regularization,
             random_state=self.random_state,
+        )
+        self.model_.fit(X, transformed)
+        self.n_features_in_ = self.model_.n_features_in_
+        if hasattr(self.model_, "feature_names_in_"):
+            self.feature_names_in_ = self.model_.feature_names_in_
+        return self
+
+    def predict(self, X: Any) -> np.ndarray:
+        check_is_fitted(self, "model_")
+        transformed = self.model_.predict(X)
+        return inverse_target(
+            transformed, X, self.target_form, self.persistence_column
+        )
+
+
+class TargetFormRandomForestRegressor(RegressorMixin, BaseEstimator):
+    """Envuelve RandomForestRegressor y devuelve siempre nivel de precio."""
+
+    def __init__(
+        self,
+        target_form: str = "delta",
+        persistence_column: str = "price_t",
+        n_estimators: int = 100,
+        criterion: str = "squared_error",
+        max_depth: int | None = None,
+        min_samples_leaf: int = 1,
+        max_features: float = 1.0,
+        random_state: int | None = None,
+    ) -> None:
+        self.target_form = target_form
+        self.persistence_column = persistence_column
+        self.n_estimators = n_estimators
+        self.criterion = criterion
+        self.max_depth = max_depth
+        self.min_samples_leaf = min_samples_leaf
+        self.max_features = max_features
+        self.random_state = random_state
+
+    def fit(self, X: Any, y: Any) -> "TargetFormRandomForestRegressor":
+        if self.target_form not in TARGET_FORMS:
+            raise ValueError(f"Forma de objetivo desconocida: {self.target_form!r}.")
+        transformed = transform_target(
+            y, X, self.target_form, self.persistence_column
+        )
+        self.model_ = RandomForestRegressor(
+            n_estimators=self.n_estimators,
+            criterion=self.criterion,
+            max_depth=self.max_depth,
+            min_samples_leaf=self.min_samples_leaf,
+            max_features=self.max_features,
+            random_state=self.random_state,
+            n_jobs=1,
         )
         self.model_.fit(X, transformed)
         self.n_features_in_ = self.model_.n_features_in_
