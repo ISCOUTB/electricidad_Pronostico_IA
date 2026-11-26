@@ -34,3 +34,9 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m src.models.baselines
 ```
+
+## Comparar objetivo y pérdida (solo train y val)
+
+```powershell
+.\.venv\Scripts\python.exe -m src.models.study_target
+```

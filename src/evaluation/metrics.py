@@ -20,6 +20,29 @@ def persistence_scale(y_train: Any) -> float:
     return scale
 
 
+def relative_mae(y_true: Any, y_pred: Any, y_persist: Any) -> float:
+    """Compara MAE del modelo con persistencia en el mismo periodo."""
+    actual = np.asarray(y_true, dtype=float).reshape(-1)
+    predicted = np.asarray(y_pred, dtype=float).reshape(-1)
+    persistence = np.asarray(y_persist, dtype=float).reshape(-1)
+    if (
+        actual.shape != predicted.shape
+        or actual.shape != persistence.shape
+        or actual.size == 0
+    ):
+        raise ValueError("y_true, y_pred e y_persist deben tener igual tamaño no vacío.")
+    if (
+        not np.isfinite(actual).all()
+        or not np.isfinite(predicted).all()
+        or not np.isfinite(persistence).all()
+    ):
+        raise ValueError("Los vectores de error relativo deben ser finitos.")
+    persistence_mae = float(np.mean(np.abs(actual - persistence)))
+    if persistence_mae <= 0:
+        raise ValueError("El MAE de persistencia debe ser positivo.")
+    return float(np.mean(np.abs(actual - predicted)) / persistence_mae)
+
+
 def regression_metrics(y_true: Any, y_pred: Any, mase_scale: float) -> dict[str, float]:
     """Devuelve MAE, RMSE, MASE, mediana AE y fracción de error del top 30."""
     actual = np.asarray(y_true, dtype=float).reshape(-1)

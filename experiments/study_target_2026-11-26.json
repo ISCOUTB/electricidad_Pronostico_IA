@@ -1,0 +1,1365 @@
+{
+  "date": "2026-11-26",
+  "created_at_utc": "2026-11-26T13:32:33.261656+00:00",
+  "seed": 42,
+  "random_state": 42,
+  "commit_hash": "8f52b8669c8cd4d10f8dd1156e7ab1cba31721f8",
+  "data": {
+    "train_file": "data/processed/train.csv",
+    "train_rows": 2892,
+    "train_sha256": "45f309bf99ae4c069c84506a29a979a48eaaecf9a4969b5d0a8b4af4335c975a",
+    "validation_file": "data/processed/val.csv",
+    "validation_rows": 731,
+    "validation_sha256": "c7c34a7f7e666697b8a0fc6fc84c6b65d51e1571da3cabf39bf140d1a4e2cc07"
+  },
+  "versions": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.1",
+    "pyyaml": "6.0.3"
+  },
+  "protocol": {
+    "search": "RandomizedSearchCV",
+    "cv": "TimeSeriesSplit(n_splits=5) solo sobre train",
+    "n_iter_per_search": 12,
+    "scoring": "negative relative MAE (−rho) por pliegue",
+    "target_forms": [
+      "level",
+      "delta"
+    ],
+    "losses": [
+      "squared_error",
+      "absolute_error"
+    ],
+    "feature_sets": [
+      "S0",
+      "S2"
+    ],
+    "parameter_space": {
+      "learning_rate": [
+        0.03,
+        0.05,
+        0.1
+      ],
+      "max_iter": [
+        100,
+        200,
+        300
+      ],
+      "max_leaf_nodes": [
+        7,
+        15,
+        31
+      ],
+      "min_samples_leaf": [
+        10,
+        20,
+        30
+      ],
+      "l2_regularization": [
+        0.0,
+        1.0,
+        10.0
+      ]
+    },
+    "persistence_column": "price_t",
+    "rolling_origin": "train+val, TimeSeriesSplit; hiperparámetros elegidos sin reajuste"
+  },
+  "mase_scale_train_cop_kwh": 18.390698647526808,
+  "results": [
+    {
+      "target_form": "level",
+      "loss": "squared_error",
+      "feature_set": "S0",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month"
+      ],
+      "best_params": {
+        "min_samples_leaf": 10,
+        "max_leaf_nodes": 7,
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "l2_regularization": 0.0
+      },
+      "train_cv_mean_rho": 1.4284703932379652,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 99.38066390765546,
+          "rmse_cop_kwh": 181.2971490651397,
+          "mase": 5.403854731805974,
+          "median_absolute_error_cop_kwh": 50.607253985498915,
+          "top_30_absolute_error_fraction": 0.2709844020840755,
+          "rho": 1.4995503653755393
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 88.9023811229454,
+            "rmse_cop_kwh": 145.3736990908469,
+            "mase": 4.834094822977323,
+            "median_absolute_error_cop_kwh": 49.440967528663805,
+            "top_30_absolute_error_fraction": 0.38835180067001274,
+            "rho": 1.868560384414826
+          },
+          "2024": {
+            "mae_cop_kwh": 109.8303175044291,
+            "rmse_cop_kwh": 211.12019537769592,
+            "mase": 5.972057919572248,
+            "median_absolute_error_cop_kwh": 51.190218602412074,
+            "top_30_absolute_error_fraction": 0.44319079031978825,
+            "rho": 1.2933661377652423
+          }
+        },
+        "mean_year_rho": 1.5809632610900342,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 75.55062704944683,
+            "rmse_cop_kwh": 113.62308651079432,
+            "mase": 4.108089012681795,
+            "median_absolute_error_cop_kwh": 46.2954910757764,
+            "top_30_absolute_error_fraction": 0.2031895688324532,
+            "rho": 1.2886929050142275
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-11-03",
+          "2024-11-02",
+          "2024-11-01",
+          "2024-10-31",
+          "2024-11-04",
+          "2024-10-19",
+          "2024-12-18",
+          "2024-12-17",
+          "2024-10-13",
+          "2023-09-14",
+          "2023-09-15",
+          "2023-09-12",
+          "2023-09-13",
+          "2024-11-09",
+          "2024-10-25",
+          "2023-09-17",
+          "2023-09-11",
+          "2024-04-05",
+          "2023-10-25",
+          "2023-09-21",
+          "2024-10-01",
+          "2023-09-10",
+          "2024-04-19",
+          "2023-10-12",
+          "2024-11-06",
+          "2024-11-07",
+          "2023-09-16",
+          "2024-11-13",
+          "2024-04-18"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 3.4180118607240777
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 1.0772800175531738
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 1.1543529500652623
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 1.0065019336522518
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 1.5714466362682666
+          }
+        ],
+        "folds_better_than_persistence": 0,
+        "mean_rho": 1.6455186796526065
+      }
+    },
+    {
+      "target_form": "level",
+      "loss": "squared_error",
+      "feature_set": "S2",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month",
+        "aportes_t",
+        "aportes_media_hist_t",
+        "aportes_ratio_t",
+        "aportes_ratio_mean_7d",
+        "aportes_ratio_mean_30d",
+        "volumen_util_t",
+        "volumen_util_change_7d",
+        "climate_barranquilla_temperature_mean_t",
+        "climate_barranquilla_temperature_max_t",
+        "climate_barranquilla_precipitation_t",
+        "climate_barranquilla_precipitation_sum_7d",
+        "climate_barranquilla_precipitation_sum_30d",
+        "climate_bogota_temperature_mean_t",
+        "climate_bogota_temperature_max_t",
+        "climate_bogota_precipitation_t",
+        "climate_bogota_precipitation_sum_7d",
+        "climate_bogota_precipitation_sum_30d",
+        "climate_medellin_temperature_mean_t",
+        "climate_medellin_temperature_max_t",
+        "climate_medellin_precipitation_t",
+        "climate_medellin_precipitation_sum_7d",
+        "climate_medellin_precipitation_sum_30d",
+        "climate_cali_temperature_mean_t",
+        "climate_cali_temperature_max_t",
+        "climate_cali_precipitation_t",
+        "climate_cali_precipitation_sum_7d",
+        "climate_cali_precipitation_sum_30d",
+        "climate_guatape_el_penol_temperature_mean_t",
+        "climate_guatape_el_penol_temperature_max_t",
+        "climate_guatape_el_penol_precipitation_t",
+        "climate_guatape_el_penol_precipitation_sum_7d",
+        "climate_guatape_el_penol_precipitation_sum_30d",
+        "climate_guavio_temperature_mean_t",
+        "climate_guavio_temperature_max_t",
+        "climate_guavio_precipitation_t",
+        "climate_guavio_precipitation_sum_7d",
+        "climate_guavio_precipitation_sum_30d"
+      ],
+      "best_params": {
+        "min_samples_leaf": 30,
+        "max_leaf_nodes": 15,
+        "max_iter": 100,
+        "learning_rate": 0.05,
+        "l2_regularization": 1.0
+      },
+      "train_cv_mean_rho": 1.4911892774738873,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 96.91221142958827,
+          "rmse_cop_kwh": 196.67295263777916,
+          "mase": 5.26963185504761,
+          "median_absolute_error_cop_kwh": 49.59638632934252,
+          "top_30_absolute_error_fraction": 0.33290378000862103,
+          "rho": 1.4623039970192429
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 63.74890427840318,
+            "rmse_cop_kwh": 90.05211719940753,
+            "mase": 3.4663666400175708,
+            "median_absolute_error_cop_kwh": 46.02978552029094,
+            "top_30_absolute_error_fraction": 0.2915219743140686,
+            "rho": 1.3398817397224119
+          },
+          "2024": {
+            "mae_cop_kwh": 129.98490845194493,
+            "rmse_cop_kwh": 262.9973190525204,
+            "mase": 7.067970115938221,
+            "median_absolute_error_cop_kwh": 53.20509500512827,
+            "top_30_absolute_error_fraction": 0.49429373544107774,
+            "rho": 1.5307073932976747
+          }
+        },
+        "mean_year_rho": 1.4352945665100432,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 67.41652183789549,
+            "rmse_cop_kwh": 94.84816709597231,
+            "mase": 3.6657944937269527,
+            "median_absolute_error_cop_kwh": 46.61957643153801,
+            "top_30_absolute_error_fraction": 0.17637369217950502,
+            "rho": 1.187070224794525
+          }
+        },
+        "top_30_dates": [
+          "2024-11-03",
+          "2024-11-02",
+          "2024-10-31",
+          "2024-11-01",
+          "2024-09-30",
+          "2024-11-04",
+          "2024-10-19",
+          "2024-10-25",
+          "2024-11-06",
+          "2024-11-07",
+          "2024-10-18",
+          "2024-10-28",
+          "2024-10-26",
+          "2024-10-29",
+          "2024-10-15",
+          "2024-10-23",
+          "2024-10-30",
+          "2024-10-16",
+          "2024-10-22",
+          "2024-10-17",
+          "2024-10-14",
+          "2024-11-05",
+          "2024-04-21",
+          "2024-11-08",
+          "2024-10-07",
+          "2024-10-09",
+          "2024-10-24",
+          "2023-10-24",
+          "2024-12-25",
+          "2023-10-21"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 3.4466111115973503
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 1.0627280247368205
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 1.0278904078988076
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 1.0338278628616757
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 1.45982720639818
+          }
+        ],
+        "folds_better_than_persistence": 0,
+        "mean_rho": 1.6061769226985667
+      }
+    },
+    {
+      "target_form": "level",
+      "loss": "absolute_error",
+      "feature_set": "S0",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month"
+      ],
+      "best_params": {
+        "min_samples_leaf": 30,
+        "max_leaf_nodes": 7,
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "l2_regularization": 10.0
+      },
+      "train_cv_mean_rho": 1.4137021658998967,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 96.41675048072992,
+          "rmse_cop_kwh": 213.51794979467743,
+          "mase": 5.242691010746136,
+          "median_absolute_error_cop_kwh": 43.379309331375225,
+          "top_30_absolute_error_fraction": 0.37971418624759734,
+          "rho": 1.4548280090586452
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 63.94754997181277,
+            "rmse_cop_kwh": 93.6052549766308,
+            "mase": 3.477168061824148,
+            "median_absolute_error_cop_kwh": 44.761700140864036,
+            "top_30_absolute_error_fraction": 0.29538059866884664,
+            "rho": 1.3440568975590335
+          },
+          "2024": {
+            "mae_cop_kwh": 128.7972373270544,
+            "rmse_cop_kwh": 286.9098519358959,
+            "mase": 7.003390126474349,
+            "median_absolute_error_cop_kwh": 42.83367985647848,
+            "top_30_absolute_error_fraction": 0.5643797814881492,
+            "rho": 1.516721331428437
+          }
+        },
+        "mean_year_rho": 1.4303891144937353,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 62.36539798913224,
+            "rmse_cop_kwh": 91.17180573137482,
+            "mase": 3.3911380521435044,
+            "median_absolute_error_cop_kwh": 41.565158811667345,
+            "top_30_absolute_error_fraction": 0.19853945317572272,
+            "rho": 1.0945415072193179
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-11-03",
+          "2024-10-31",
+          "2024-11-01",
+          "2024-11-02",
+          "2024-11-04",
+          "2024-10-19",
+          "2024-10-25",
+          "2024-11-06",
+          "2024-11-07",
+          "2024-10-18",
+          "2024-10-28",
+          "2024-10-15",
+          "2024-10-29",
+          "2024-10-26",
+          "2024-10-23",
+          "2024-10-16",
+          "2024-10-30",
+          "2024-10-17",
+          "2024-10-22",
+          "2024-10-14",
+          "2024-11-05",
+          "2024-10-07",
+          "2024-11-08",
+          "2024-10-09",
+          "2023-10-24",
+          "2024-10-03",
+          "2024-10-24",
+          "2023-10-21",
+          "2024-10-08"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 2.592885933932232
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 1.0292532892016424
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 1.1045648901517902
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 1.0021184528796856
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 1.4964445947543057
+          }
+        ],
+        "folds_better_than_persistence": 0,
+        "mean_rho": 1.4450534321839312
+      }
+    },
+    {
+      "target_form": "level",
+      "loss": "absolute_error",
+      "feature_set": "S2",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month",
+        "aportes_t",
+        "aportes_media_hist_t",
+        "aportes_ratio_t",
+        "aportes_ratio_mean_7d",
+        "aportes_ratio_mean_30d",
+        "volumen_util_t",
+        "volumen_util_change_7d",
+        "climate_barranquilla_temperature_mean_t",
+        "climate_barranquilla_temperature_max_t",
+        "climate_barranquilla_precipitation_t",
+        "climate_barranquilla_precipitation_sum_7d",
+        "climate_barranquilla_precipitation_sum_30d",
+        "climate_bogota_temperature_mean_t",
+        "climate_bogota_temperature_max_t",
+        "climate_bogota_precipitation_t",
+        "climate_bogota_precipitation_sum_7d",
+        "climate_bogota_precipitation_sum_30d",
+        "climate_medellin_temperature_mean_t",
+        "climate_medellin_temperature_max_t",
+        "climate_medellin_precipitation_t",
+        "climate_medellin_precipitation_sum_7d",
+        "climate_medellin_precipitation_sum_30d",
+        "climate_cali_temperature_mean_t",
+        "climate_cali_temperature_max_t",
+        "climate_cali_precipitation_t",
+        "climate_cali_precipitation_sum_7d",
+        "climate_cali_precipitation_sum_30d",
+        "climate_guatape_el_penol_temperature_mean_t",
+        "climate_guatape_el_penol_temperature_max_t",
+        "climate_guatape_el_penol_precipitation_t",
+        "climate_guatape_el_penol_precipitation_sum_7d",
+        "climate_guatape_el_penol_precipitation_sum_30d",
+        "climate_guavio_temperature_mean_t",
+        "climate_guavio_temperature_max_t",
+        "climate_guavio_precipitation_t",
+        "climate_guavio_precipitation_sum_7d",
+        "climate_guavio_precipitation_sum_30d"
+      ],
+      "best_params": {
+        "min_samples_leaf": 30,
+        "max_leaf_nodes": 7,
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "l2_regularization": 10.0
+      },
+      "train_cv_mean_rho": 1.454028458474206,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 98.01602835030546,
+          "rmse_cop_kwh": 220.31845947995646,
+          "mase": 5.329652245891524,
+          "median_absolute_error_cop_kwh": 45.829155667373584,
+          "top_30_absolute_error_fraction": 0.38843497019046597,
+          "rho": 1.478959440861993
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 64.02540247533794,
+            "rmse_cop_kwh": 95.11984530895212,
+            "mase": 3.4814013160912793,
+            "median_absolute_error_cop_kwh": 45.561944777371934,
+            "top_30_absolute_error_fraction": 0.2960971687391026,
+            "rho": 1.3456932103560266
+          },
+          "2024": {
+            "mae_cop_kwh": 131.91378366277306,
+            "rmse_cop_kwh": 296.52109430172885,
+            "mase": 7.172853309763352,
+            "median_absolute_error_cop_kwh": 46.13013127821057,
+            "top_30_absolute_error_fraction": 0.573617915311263,
+            "rho": 1.5534219036291164
+          }
+        },
+        "mean_year_rho": 1.4495575569925716,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 62.508503772043596,
+            "rmse_cop_kwh": 92.81081385440766,
+            "mase": 3.398919473918397,
+            "median_absolute_error_cop_kwh": 43.11620157161292,
+            "top_30_absolute_error_fraction": 0.2028080267015386,
+            "rho": 1.0970530797318012
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-11-03",
+          "2024-11-01",
+          "2024-11-02",
+          "2024-10-31",
+          "2024-11-04",
+          "2024-10-19",
+          "2024-10-25",
+          "2024-11-06",
+          "2024-11-07",
+          "2024-10-18",
+          "2024-10-28",
+          "2024-10-15",
+          "2024-10-29",
+          "2024-10-23",
+          "2024-10-26",
+          "2024-10-16",
+          "2024-10-30",
+          "2024-10-17",
+          "2024-10-22",
+          "2024-10-14",
+          "2024-11-05",
+          "2024-10-07",
+          "2024-11-08",
+          "2024-10-09",
+          "2024-10-03",
+          "2024-10-24",
+          "2023-10-24",
+          "2024-10-08",
+          "2023-10-21"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 2.9119424681829345
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 1.0072188779538953
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 1.0684535562042006
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 1.0391869261397018
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 1.50950106467949
+          }
+        ],
+        "folds_better_than_persistence": 0,
+        "mean_rho": 1.5072605786320445
+      }
+    },
+    {
+      "target_form": "delta",
+      "loss": "squared_error",
+      "feature_set": "S0",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month"
+      ],
+      "best_params": {
+        "min_samples_leaf": 20,
+        "max_leaf_nodes": 15,
+        "max_iter": 200,
+        "learning_rate": 0.03,
+        "l2_regularization": 10.0
+      },
+      "train_cv_mean_rho": 1.0554311464392403,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 72.2463505970429,
+          "rmse_cop_kwh": 140.79424179965685,
+          "mase": 3.9284179454899957,
+          "median_absolute_error_cop_kwh": 42.76772925624232,
+          "top_30_absolute_error_fraction": 0.27796332498939896,
+          "rho": 1.0901219329296472
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 57.91540800195512,
+            "rmse_cop_kwh": 78.48326600209981,
+            "mase": 3.14916845259403,
+            "median_absolute_error_cop_kwh": 41.91069563761312,
+            "top_30_absolute_error_fraction": 0.25727974672764925,
+            "rho": 1.2172726497619528
+          },
+          "2024": {
+            "mae_cop_kwh": 86.5381376112698,
+            "rmse_cop_kwh": 182.89090279147416,
+            "mase": 4.705538341410836,
+            "median_absolute_error_cop_kwh": 42.984547173343344,
+            "top_30_absolute_error_fraction": 0.45382534628689947,
+            "rho": 1.0190765114302023
+          }
+        },
+        "mean_year_rho": 1.1181745805960777,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 54.396947638354085,
+            "rmse_cop_kwh": 71.75611703909547,
+            "mase": 2.9578510681359798,
+            "median_absolute_error_cop_kwh": 40.554443037331225,
+            "top_30_absolute_error_fraction": 0.14518981279985965,
+            "rho": 1.128654522909734
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-10-01",
+          "2024-10-20",
+          "2024-10-31",
+          "2024-11-05",
+          "2024-11-09",
+          "2024-10-28",
+          "2024-10-25",
+          "2024-10-27",
+          "2024-10-19",
+          "2023-10-25",
+          "2024-10-22",
+          "2024-10-07",
+          "2024-10-03",
+          "2024-10-14",
+          "2024-11-06",
+          "2024-10-13",
+          "2024-11-24",
+          "2024-11-08",
+          "2024-04-06",
+          "2024-10-12",
+          "2023-11-18",
+          "2024-12-29",
+          "2024-04-24",
+          "2024-10-18",
+          "2024-10-10",
+          "2024-12-31",
+          "2024-12-25",
+          "2023-12-30",
+          "2024-04-04"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 1.3356844550080615
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 1.0834755887218488
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 1.0369160548871756
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 0.9897960678780288
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 1.0800842951531198
+          }
+        ],
+        "folds_better_than_persistence": 1,
+        "mean_rho": 1.1051912923296467
+      }
+    },
+    {
+      "target_form": "delta",
+      "loss": "squared_error",
+      "feature_set": "S2",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month",
+        "aportes_t",
+        "aportes_media_hist_t",
+        "aportes_ratio_t",
+        "aportes_ratio_mean_7d",
+        "aportes_ratio_mean_30d",
+        "volumen_util_t",
+        "volumen_util_change_7d",
+        "climate_barranquilla_temperature_mean_t",
+        "climate_barranquilla_temperature_max_t",
+        "climate_barranquilla_precipitation_t",
+        "climate_barranquilla_precipitation_sum_7d",
+        "climate_barranquilla_precipitation_sum_30d",
+        "climate_bogota_temperature_mean_t",
+        "climate_bogota_temperature_max_t",
+        "climate_bogota_precipitation_t",
+        "climate_bogota_precipitation_sum_7d",
+        "climate_bogota_precipitation_sum_30d",
+        "climate_medellin_temperature_mean_t",
+        "climate_medellin_temperature_max_t",
+        "climate_medellin_precipitation_t",
+        "climate_medellin_precipitation_sum_7d",
+        "climate_medellin_precipitation_sum_30d",
+        "climate_cali_temperature_mean_t",
+        "climate_cali_temperature_max_t",
+        "climate_cali_precipitation_t",
+        "climate_cali_precipitation_sum_7d",
+        "climate_cali_precipitation_sum_30d",
+        "climate_guatape_el_penol_temperature_mean_t",
+        "climate_guatape_el_penol_temperature_max_t",
+        "climate_guatape_el_penol_precipitation_t",
+        "climate_guatape_el_penol_precipitation_sum_7d",
+        "climate_guatape_el_penol_precipitation_sum_30d",
+        "climate_guavio_temperature_mean_t",
+        "climate_guavio_temperature_max_t",
+        "climate_guavio_precipitation_t",
+        "climate_guavio_precipitation_sum_7d",
+        "climate_guavio_precipitation_sum_30d"
+      ],
+      "best_params": {
+        "min_samples_leaf": 20,
+        "max_leaf_nodes": 15,
+        "max_iter": 200,
+        "learning_rate": 0.03,
+        "l2_regularization": 10.0
+      },
+      "train_cv_mean_rho": 1.0248130021990935,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 69.86056107125243,
+          "rmse_cop_kwh": 139.63363734023596,
+          "mase": 3.798689892656543,
+          "median_absolute_error_cop_kwh": 40.519490101496416,
+          "top_30_absolute_error_fraction": 0.2877885710804886,
+          "rho": 1.0541228621402574
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 55.38944619886672,
+            "rmse_cop_kwh": 74.76860503432077,
+            "mase": 3.0118184882723598,
+            "median_absolute_error_cop_kwh": 42.03819883159781,
+            "top_30_absolute_error_fraction": 0.2600298039731885,
+            "rho": 1.1641816965368783
+          },
+          "2024": {
+            "mae_cop_kwh": 84.29213737841306,
+            "rmse_cop_kwh": 182.6657144016146,
+            "mase": 4.583411375170824,
+            "median_absolute_error_cop_kwh": 38.58890616470768,
+            "top_30_absolute_error_fraction": 0.4673780284437057,
+            "rho": 0.9926275243691149
+          }
+        },
+        "mean_year_rho": 1.0784046104529965,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 51.884826260725795,
+            "rmse_cop_kwh": 69.19539214310369,
+            "mase": 2.821253681284332,
+            "median_absolute_error_cop_kwh": 38.72086712163775,
+            "top_30_absolute_error_fraction": 0.1473398353938073,
+            "rho": 1.0841614440009737
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-10-01",
+          "2024-10-20",
+          "2024-10-31",
+          "2024-11-05",
+          "2024-11-09",
+          "2024-10-28",
+          "2024-10-25",
+          "2024-10-19",
+          "2024-10-07",
+          "2024-10-22",
+          "2024-10-27",
+          "2023-10-25",
+          "2024-10-14",
+          "2024-10-03",
+          "2024-10-13",
+          "2024-11-06",
+          "2024-11-24",
+          "2024-11-08",
+          "2024-10-18",
+          "2024-10-21",
+          "2024-04-24",
+          "2023-08-20",
+          "2024-12-31",
+          "2024-11-27",
+          "2024-04-06",
+          "2023-11-04",
+          "2024-10-12",
+          "2024-04-08",
+          "2024-04-21"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 1.3409067983930851
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 0.9626982961170948
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 0.9851470438700181
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 0.9784930987988774
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 1.033160809946662
+          }
+        ],
+        "folds_better_than_persistence": 3,
+        "mean_rho": 1.0600812094251475
+      }
+    },
+    {
+      "target_form": "delta",
+      "loss": "absolute_error",
+      "feature_set": "S0",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month"
+      ],
+      "best_params": {
+        "min_samples_leaf": 10,
+        "max_leaf_nodes": 7,
+        "max_iter": 200,
+        "learning_rate": 0.03,
+        "l2_regularization": 0.0
+      },
+      "train_cv_mean_rho": 0.9746308805085089,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 65.02223477037491,
+          "rmse_cop_kwh": 138.4160418567193,
+          "mase": 3.5356043843999987,
+          "median_absolute_error_cop_kwh": 34.47496735274058,
+          "top_30_absolute_error_fraction": 0.31509762010571035,
+          "rho": 0.9811175743206005
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 47.119894644161576,
+            "rmse_cop_kwh": 68.58345836176369,
+            "mase": 2.562159031978825,
+            "median_absolute_error_cop_kwh": 34.47496735274058,
+            "top_30_absolute_error_fraction": 0.29696884291273545,
+            "rho": 0.9903713189427296
+          },
+          "2024": {
+            "mae_cop_kwh": 82.87566139897564,
+            "rmse_cop_kwh": 183.2343175922839,
+            "mase": 4.5063900500659235,
+            "median_absolute_error_cop_kwh": 34.617101522586665,
+            "top_30_absolute_error_fraction": 0.4840181097996328,
+            "rho": 0.9759470475354908
+          }
+        },
+        "mean_year_rho": 0.9831591832391102,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 46.43975566582172,
+            "rmse_cop_kwh": 65.04298460606411,
+            "mase": 2.5251762619723515,
+            "median_absolute_error_cop_kwh": 32.879304393446546,
+            "top_30_absolute_error_fraction": 0.17372095476029703,
+            "rho": 0.9775499537240346
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-10-01",
+          "2024-10-20",
+          "2024-11-09",
+          "2024-11-05",
+          "2024-10-31",
+          "2024-10-28",
+          "2024-10-27",
+          "2024-10-25",
+          "2023-10-25",
+          "2024-10-19",
+          "2024-10-07",
+          "2024-10-22",
+          "2024-04-21",
+          "2024-11-08",
+          "2024-10-03",
+          "2024-10-14",
+          "2024-11-24",
+          "2024-10-12",
+          "2024-04-06",
+          "2024-11-06",
+          "2024-10-26",
+          "2024-12-25",
+          "2024-10-10",
+          "2024-10-13",
+          "2024-04-08",
+          "2024-04-24",
+          "2024-11-27",
+          "2023-08-20",
+          "2024-12-31"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 1.2869961055111572
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 0.965122186707714
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 0.9886112898743565
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 0.9702410561433407
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 0.9896523375142963
+          }
+        ],
+        "folds_better_than_persistence": 4,
+        "mean_rho": 1.0401245951501727
+      }
+    },
+    {
+      "target_form": "delta",
+      "loss": "absolute_error",
+      "feature_set": "S2",
+      "feature_columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d",
+        "demand_t",
+        "demand_mean_7d",
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month",
+        "aportes_t",
+        "aportes_media_hist_t",
+        "aportes_ratio_t",
+        "aportes_ratio_mean_7d",
+        "aportes_ratio_mean_30d",
+        "volumen_util_t",
+        "volumen_util_change_7d",
+        "climate_barranquilla_temperature_mean_t",
+        "climate_barranquilla_temperature_max_t",
+        "climate_barranquilla_precipitation_t",
+        "climate_barranquilla_precipitation_sum_7d",
+        "climate_barranquilla_precipitation_sum_30d",
+        "climate_bogota_temperature_mean_t",
+        "climate_bogota_temperature_max_t",
+        "climate_bogota_precipitation_t",
+        "climate_bogota_precipitation_sum_7d",
+        "climate_bogota_precipitation_sum_30d",
+        "climate_medellin_temperature_mean_t",
+        "climate_medellin_temperature_max_t",
+        "climate_medellin_precipitation_t",
+        "climate_medellin_precipitation_sum_7d",
+        "climate_medellin_precipitation_sum_30d",
+        "climate_cali_temperature_mean_t",
+        "climate_cali_temperature_max_t",
+        "climate_cali_precipitation_t",
+        "climate_cali_precipitation_sum_7d",
+        "climate_cali_precipitation_sum_30d",
+        "climate_guatape_el_penol_temperature_mean_t",
+        "climate_guatape_el_penol_temperature_max_t",
+        "climate_guatape_el_penol_precipitation_t",
+        "climate_guatape_el_penol_precipitation_sum_7d",
+        "climate_guatape_el_penol_precipitation_sum_30d",
+        "climate_guavio_temperature_mean_t",
+        "climate_guavio_temperature_max_t",
+        "climate_guavio_precipitation_t",
+        "climate_guavio_precipitation_sum_7d",
+        "climate_guavio_precipitation_sum_30d"
+      ],
+      "best_params": {
+        "min_samples_leaf": 10,
+        "max_leaf_nodes": 7,
+        "max_iter": 200,
+        "learning_rate": 0.03,
+        "l2_regularization": 0.0
+      },
+      "train_cv_mean_rho": 0.9647273763885188,
+      "validation": {
+        "global": {
+          "mae_cop_kwh": 64.279399766029,
+          "rmse_cop_kwh": 138.0729734463341,
+          "mase": 3.4952124983393893,
+          "median_absolute_error_cop_kwh": 34.725044341377725,
+          "top_30_absolute_error_fraction": 0.3194550514991871,
+          "rho": 0.9699089703690744
+        },
+        "by_year": {
+          "2023": {
+            "mae_cop_kwh": 45.234056430753746,
+            "rmse_cop_kwh": 67.0674651306365,
+            "mase": 2.459615988370124,
+            "median_absolute_error_cop_kwh": 32.22891705624687,
+            "top_30_absolute_error_fraction": 0.3079015870149185,
+            "rho": 0.950734556321981
+          },
+          "2024": {
+            "mae_cop_kwh": 83.27270664410403,
+            "rmse_cop_kwh": 183.2769735212001,
+            "mase": 4.527979509647536,
+            "median_absolute_error_cop_kwh": 38.26699595728499,
+            "top_30_absolute_error_fraction": 0.4827994900504076,
+            "rho": 0.9806226679550444
+          }
+        },
+        "mean_year_rho": 0.9656786121385127,
+        "without_top_30_errors": {
+          "n": 701,
+          "metrics": {
+            "mae_cop_kwh": 45.617132963354145,
+            "rmse_cop_kwh": 64.09286455613514,
+            "mase": 2.4804458948322097,
+            "median_absolute_error_cop_kwh": 32.49185745633247,
+            "top_30_absolute_error_fraction": 0.1753808995691859,
+            "rho": 0.9599739704082222
+          }
+        },
+        "top_30_dates": [
+          "2024-09-30",
+          "2024-10-01",
+          "2024-10-20",
+          "2024-11-09",
+          "2024-10-31",
+          "2024-11-05",
+          "2024-10-28",
+          "2024-10-27",
+          "2024-10-25",
+          "2023-10-25",
+          "2024-10-07",
+          "2024-10-19",
+          "2024-10-22",
+          "2024-10-14",
+          "2024-04-21",
+          "2024-10-03",
+          "2024-10-12",
+          "2024-11-06",
+          "2024-11-08",
+          "2024-04-06",
+          "2024-11-24",
+          "2024-10-26",
+          "2024-11-27",
+          "2024-12-25",
+          "2024-04-08",
+          "2024-10-13",
+          "2024-10-10",
+          "2023-08-20",
+          "2024-04-24",
+          "2024-11-12"
+        ]
+      },
+      "rolling_origin": {
+        "folds": [
+          {
+            "fold": 1,
+            "start_target_date": "2016-09-30",
+            "end_target_date": "2018-05-25",
+            "rho": 1.0142317016954467
+          },
+          {
+            "fold": 2,
+            "start_target_date": "2018-05-26",
+            "end_target_date": "2020-01-18",
+            "rho": 0.9510692808200065
+          },
+          {
+            "fold": 3,
+            "start_target_date": "2020-01-19",
+            "end_target_date": "2021-09-12",
+            "rho": 0.9576047306368235
+          },
+          {
+            "fold": 4,
+            "start_target_date": "2021-09-13",
+            "end_target_date": "2023-05-08",
+            "rho": 0.9679867797477615
+          },
+          {
+            "fold": 5,
+            "start_target_date": "2023-05-09",
+            "end_target_date": "2024-12-31",
+            "rho": 0.974462212798977
+          }
+        ],
+        "folds_better_than_persistence": 4,
+        "mean_rho": 0.9730709411398031
+      }
+    }
+  ],
+  "selection": {
+    "pair_scores": [
+      {
+        "target_form": "delta",
+        "loss": "absolute_error",
+        "mean_rho_across_S0_S2": 0.9744188976888115
+      },
+      {
+        "target_form": "delta",
+        "loss": "squared_error",
+        "mean_rho_across_S0_S2": 1.098289595524537
+      },
+      {
+        "target_form": "level",
+        "loss": "absolute_error",
+        "mean_rho_across_S0_S2": 1.4399733357431534
+      },
+      {
+        "target_form": "level",
+        "loss": "squared_error",
+        "mean_rho_across_S0_S2": 1.5081289138000387
+      }
+    ],
+    "winner_target_form": "delta",
+    "winner_loss": "absolute_error",
+    "winner_feature_sets": [
+      "S0",
+      "S2"
+    ],
+    "reason": "menor rho medio anual, promediado entre S0 y S2",
+    "tie_threshold_rho": 0.02
+  },
+  "prediction_file": "experiments\\predictions\\study_target_val_2026-11-26.csv"
+}

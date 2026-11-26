@@ -3,7 +3,11 @@
 import numpy as np
 import pytest
 
-from src.evaluation.metrics import persistence_scale, regression_metrics
+from src.evaluation.metrics import (
+    persistence_scale,
+    regression_metrics,
+    relative_mae,
+)
 
 
 def test_persistence_scale_uses_train_first_differences():
@@ -23,3 +27,7 @@ def test_top_30_fraction_is_share_of_total_absolute_error():
     errors = np.arange(1, 36, dtype=float)
     result = regression_metrics(errors, np.zeros_like(errors), mase_scale=1)
     assert result["top_30_absolute_error_fraction"] == pytest.approx(615 / 630)
+
+
+def test_relative_mae_uses_persistence_in_same_period():
+    assert relative_mae([10, 20], [9, 18], [8, 24]) == pytest.approx(0.5)

@@ -22,6 +22,9 @@ Se usaron dos herramientas de IA generativa: **Claude** (Anthropic) para planifi
 | 10 | 2026-11-16 | Sebastian Torres | Claude | Hipótesis: los días con precio casi idéntico (noviembre de 2024) se deberían a un tope regulatorio, por ejemplo el precio de escasez. | Descartada (caso 1). | Se descargó `PrecEscaAct` (936,06 el 1 y el 3 de noviembre de 2024) y se comparó con `PPPrecBolsNaci` (2.459,24): no coinciden. |
 | 11 | 2026-11-16 | Sebastian Torres | Claude | Redacción de los prompts 2 a 7 para el agente de Copilot. | Aceptados y ejecutados; el agente respetó las condiciones de parada. | Los resultados se contrastaron con lo previsto: filas por conjunto, número de variables y condiciones de parada. |
 | 12 | 2026-11-16 | Sebastian Torres | Claude | Redacción del Hito 2 y de esta bitácora a partir de los reportes de Copilot. | Aceptados tras revisión; se incluyeron los nombres del equipo. | El integrante contrastó las cifras con los reportes originales de Copilot. |
+| 13 | 2026-11-26 | Sebastian Torres | Claude | Diseño del protocolo de modelado para que 2024 no domine (objetivo en cambio respecto a hoy, ρ relativo a la persistencia, selección por año, reglas fijadas antes de entrenar) y redacción del prompt 8. | Aceptado y registrado en §19 antes de ejecutar. [Indica si el equipo cambió algo, como la tolerancia de 0,02.] | [Completar: qué revisaste.] |
+| 14 | 2026-11-26 | Sebastian Torres | Copilot | `targets.py`, `tune.py`, `study_target.py`: estudio de 8 combinaciones (objetivo × pérdida × conjunto) con validación temporal. | Aceptado: ganó `delta` + `absolute_error` (ρ anual medio 0,9744). | Las 13 pruebas pasan; los scripts no referencian `test.csv`; [completar: qué revisaste del JSON y de las predicciones]. |
+
 
 ## Casos en que la IA propuso algo incorrecto o inadecuado
 
