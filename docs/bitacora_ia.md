@@ -28,6 +28,9 @@ Se usaron dos herramientas de IA generativa: **Claude** (Anthropic) para planifi
 | 16 | 2026-11-26 | Sebastian Torres | Claude | Revisión del reporte de comparación: verificación de la regla de selección y de las cifras; detección de que la regla redactada admite dos lecturas; redacción del prompt 10. | Aceptado: se mantiene S1 y se registra la aclaración en §19 antes de la prueba. | [Completar: qué revisaste.] |
 | 17 | 2026-11-26 | Sebastian Torres | Copilot | `final_test.py`: reajuste con train+val y evaluación única en prueba de B0, B1, B2, RF-S1 y HGB-S1, con guarda contra una segunda ejecución. | Aceptado el resultado: criterio (i) no cumplido (HGB-S1 mejora 6,2 % frente al 10 % exigido). | [Completar: ejecuté `--final` una sola vez; `git status` limpio; recalculé ρ y MASE a partir de los MAE; SHA-256 y filas coinciden.] |
 | 18 | 2026-11-26 | Sebastian Torres | Claude | Revisión del reporte final: verificación aritmética, lectura del criterio del Hito 1, advertencia sobre la desviación nula de HGB y redacción del prompt 11. | Aceptado: se reporta el umbral como no alcanzado; se añade bootstrap por bloques. | [Completar: qué revisaste.] |
+| 19 | 2026-11-26 | Sebastian Torres | Copilot | `post_test.py`, `explain.py`, `export_model.py`: bootstrap por bloques, importancia por permutación y exportación del modelo final con comprobación de reproducción (678 predicciones, tolerancia 1e-9). | Aceptados el bootstrap y la exportación; la permutación queda pendiente de la versión v2. | [Completar] |
+| 20 | 2026-11-26 | Sebastian Torres | Claude | Revisión del resultado anterior: detección de un probable artefacto en la permutación (+314,76), de una diferencia de definición del ρ de RF y de un CSV desalineado; redacción de los prompts 11b y 12. | Aceptado; las correcciones se guardan como `_v2` y se registran en §19. | [Completar] |
+| 21 | 2026-11-26 | Sebastian Torres | Claude | Borrador del informe IEEE, presentación y guion del video y guía de `errores.md`; verificación de cuatro referencias y de los datos de prensa. | Aceptado con marcadores `[[PENDIENTE]]` para lo que depende del equipo. | [Completar: p. ej., comprobé las referencias por DOI; contrasté cada cifra con los reportes de `experiments/`.] |
 
 ## Casos en que la IA propuso algo incorrecto o inadecuado
 
@@ -40,3 +43,7 @@ Base para la reflexión de media página del informe.
 **Caso 3 — Fecha incorrecta (Claude).** El archivo de instrucciones y su registro de decisiones llevaban la fecha 2026-11-05, pero el trabajo y los experimentos son del 2026-11-16. **Detección:** al comparar con las marcas de fecha de los experimentos. Se corrige reemplazando la fecha.
 
 **Caso 4 — Regla de selección ambigua (Claude).** Redactó la regla de desempate como «si dos conjuntos difieren en menos de 0,02». Con los resultados, HGB S0 está a 0,0190 de S1 (lectura por pares: elegiría S0) pero a 0,0221 del mejor (lectura «dentro de la tolerancia del mejor»: elige S1). **Detección:** al verificar el reporte de Copilot. **Consecuencia:** se aplicó la lectura estándar (S1), se documentó la ambigüedad y no se evaluó ningún otro conjunto en prueba.
+
+**Caso 5 — Alineación de fechas en el CSV de casos (Copilot).** El agente detectó en su propio código que `fecha_t` estaba desalineada en `error_cases`; las pruebas verifican la corrección y el original se conserva junto con una versión `_v2`.
+
+**Caso 6 — Importancia por permutación (Copilot).** [Completar tras el prompt 11b: ¿era un artefacto del precio-ancla? Detectado por Claude al comparar la cifra con la escala del MAE.]

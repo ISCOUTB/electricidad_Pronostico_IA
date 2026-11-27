@@ -8,7 +8,7 @@ Preparación de datos para el pronóstico de precio de bolsa nacional diario. La
 
 ## Estructura
 
-Los datos crudos de XM y Open-Meteo están en `data/raw/`; la preparación produce el panel diario y las particiones en `data/interim/` y `data/processed/`. No se han entrenado modelos. Uso citando la fuente XM (confirmado por el equipo, 2026-11-16).
+Los datos crudos de XM y Open-Meteo están en `data/raw/`; la preparación produce el panel diario y las particiones en `data/interim/` y `data/processed/`. La evaluación final única está registrada en `experiments/final_test_2026-11-26.json`; para el seguimiento posterior se usan sus predicciones guardadas. Uso citando la fuente XM (confirmado por el equipo, 2026-11-16).
 
 ## Requisitos
 
@@ -57,17 +57,37 @@ python -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.models.final_test --dry-run
-.\.venv\Scripts\python.exe -m src.models.final_test --final
 ```
 
-`--dry-run` reajusta solo con train y valida en val; `--final` evalúa una sola vez en test y se bloquea si ya existe un resultado `final_test_*.json`.
+`--dry-run` reajusta solo con train y valida en val. La evaluación final ya se ejecutó una vez; no volver a usar `--final`.
 
-## Análisis posterior y exportación
+## Reportes posteriores de solo lectura
+
+Comando para la suite completa: `python -m pytest` (en PowerShell, usar el ejecutable del entorno virtual mostrado abajo).
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.evaluation.post_test
+.\.venv\Scripts\python.exe -m src.evaluation.post_test_v2
 .\.venv\Scripts\python.exe -m src.evaluation.explain
-.\.venv\Scripts\python.exe -m src.models.export_model
+.\.venv\Scripts\python.exe -m src.evaluation.make_figures
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-El análisis posterior usa predicciones guardadas y `data/interim/daily_wide.csv` para variables disponibles en t; no lee `data/processed/test.csv`. La explicación usa train y validación. La exportación es el único script que lee `test.csv`, limitado a las variables S1 y sin leer `y_next`, solo para reproducir las predicciones ya guardadas.
+Estos reportes usan artefactos guardados; `post_test_v2` lee `test.csv` solo para verificar fechas y valores reales, y ningún reporte o figura modifica ese archivo ni lo usa para entrenar. `explain` ajusta HGB-S1 solo con train para la importancia sobre validación y conserva fijo el precio-ancla.
+
+## Prototipo local
+
+La app carga el modelo y su tarjeta guardados; no consulta APIs ni reentrena.
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app\app.py
+```
+
+## Sensibilidad what-if (solo train y validación)
+
+Usa los hiperparámetros HGB congelados y no vuelve a buscarlos.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.models.what_if --set S0
+```
+
+El argumento `--set` acepta `S0`, `S1` o `S2`; este comando no lee `test.csv`.

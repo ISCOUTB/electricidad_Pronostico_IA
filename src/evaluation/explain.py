@@ -1,4 +1,4 @@
-"""Importancia por permutación agrupada de HGB-S1 sobre validación."""
+"""Importancia por permutación de HGB-S1 sobre validación."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ def run_explain(project_root: Path) -> dict[str, Any]:
     output_path = (
         project_root
         / "experiments"
-        / f"permutation_importance_{date.today().isoformat()}.json"
+        / f"permutation_importance_{date.today().isoformat()}_v2.json"
     )
     if output_path.exists():
         raise FileExistsError(f"No se sobrescribe un artefacto existente: {output_path}")
@@ -77,15 +77,23 @@ def run_explain(project_root: Path) -> dict[str, Any]:
     baseline_mae = float(np.mean(np.abs(y_validation - baseline_prediction)))
     rng = np.random.default_rng(PERMUTATION_SEED)
     importance: dict[str, Any] = {}
+    persistence_column = config["baselines"]["B1"]["persistence_column"]
 
     for group in GROUPS:
-        columns = config["feature_groups"][group]
+        columns = list(config["feature_groups"][group])
+        permuted_columns = [
+            column
+            for column in columns
+            if not (group == "price" and column == persistence_column)
+        ]
+        if not permuted_columns:
+            raise ValueError(f"El grupo {group!r} no tiene variables permutables.")
         increases: list[float] = []
         for _ in range(PERMUTATION_REPETITIONS):
             permutation = rng.permutation(len(X_validation))
             permuted = X_validation.copy()
-            permuted.loc[:, columns] = X_validation.iloc[permutation][
-                columns
+            permuted.loc[:, permuted_columns] = X_validation.iloc[permutation][
+                permuted_columns
             ].to_numpy()
             shuffled_prediction = model.predict(permuted)
             shuffled_mae = float(
@@ -94,7 +102,10 @@ def run_explain(project_root: Path) -> dict[str, Any]:
             increases.append(shuffled_mae - baseline_mae)
         values = np.asarray(increases, dtype=float)
         importance[group] = {
-            "columns": columns,
+            "columns": permuted_columns,
+            "fixed_columns": (
+                [persistence_column] if group == "price" else []
+            ),
             "mae_increase_cop_kwh": {
                 "mean": float(values.mean()),
                 "std": float(values.std(ddof=1)),
@@ -102,6 +113,46 @@ def run_explain(project_root: Path) -> dict[str, Any]:
             },
         }
 
+    variable_importance: dict[str, dict[str, Any]] = {}
+    variable_columns = {
+        "price": [
+            column
+            for column in config["feature_groups"]["price"]
+            if column != persistence_column
+        ],
+        "hydro": list(config["feature_groups"]["hydro"]),
+    }
+    for group, columns in variable_columns.items():
+        variable_importance[group] = {}
+        for column in columns:
+            increases = []
+            for _ in range(PERMUTATION_REPETITIONS):
+                permutation = rng.permutation(len(X_validation))
+                permuted = X_validation.copy()
+                permuted[column] = X_validation.iloc[permutation][column].to_numpy()
+                shuffled_prediction = model.predict(permuted)
+                increases.append(
+                    float(
+                        np.mean(np.abs(y_validation - shuffled_prediction))
+                        - baseline_mae
+                    )
+                )
+            values = np.asarray(increases, dtype=float)
+            variable_importance[group][column] = {
+                "mae_increase_cop_kwh": {
+                    "mean": float(values.mean()),
+                    "std": float(values.std(ddof=1)),
+                    "repetitions": increases,
+                }
+            }
+
+    top_price_features = sorted(
+        variable_importance["price"],
+        key=lambda column: variable_importance["price"][column][
+            "mae_increase_cop_kwh"
+        ]["mean"],
+        reverse=True,
+    )[:3]
     result = {
         "date": date.today().isoformat(),
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -114,8 +165,36 @@ def run_explain(project_root: Path) -> dict[str, Any]:
         "seed": PERMUTATION_SEED,
         "repetitions": PERMUTATION_REPETITIONS,
         "metric": "aumento del MAE (MAE permutado - MAE original), COP/kWh",
+        "anchor": {
+            "column": persistence_column,
+            "permuted": False,
+            "explanation": (
+                "El modelo predice el cambio y reconstruye el nivel sumando "
+                "esta columna; se mantiene en su fila original."
+            ),
+        },
         "baseline_validation_mae_cop_kwh": baseline_mae,
         "feature_groups": importance,
+        "feature_importance": {
+            "hydro": variable_importance["hydro"],
+            "price_top_3_without_anchor": {
+                column: variable_importance["price"][column]
+                for column in top_price_features
+            },
+            "price_ranked_without_anchor": [
+                {
+                    "column": column,
+                    **variable_importance["price"][column],
+                }
+                for column in sorted(
+                    variable_importance["price"],
+                    key=lambda item: variable_importance["price"][item][
+                        "mae_increase_cop_kwh"
+                    ]["mean"],
+                    reverse=True,
+                )
+            ],
+        },
         "data": {
             "train_sha256": _sha256(train_path),
             "val_sha256": _sha256(val_path),
@@ -144,7 +223,7 @@ def main() -> None:
     result = run_explain(root)
     print(
         f"Importancia agrupada guardada: "
-        f"experiments/permutation_importance_{result['date']}.json"
+        f"experiments/permutation_importance_{result['date']}_v2.json"
     )
     for group, values in result["feature_groups"].items():
         summary = values["mae_increase_cop_kwh"]

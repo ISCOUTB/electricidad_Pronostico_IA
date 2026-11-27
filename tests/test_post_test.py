@@ -1,4 +1,4 @@
-"""Pruebas del análisis posterior sin abrir test.csv."""
+"""Pruebas de reportes posteriores y límites de lectura."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import pandas as pd
 import pytest
 
 from src.evaluation.post_test import run_post_test
+from src.evaluation.post_test_v2 import run_post_test_v2
 
 
 def _write_post_test_inputs(root: Path) -> None:
@@ -43,7 +44,14 @@ def _write_post_test_inputs(root: Path) -> None:
         predictions_dir / "final_test_2026-11-26.csv", index=False
     )
     (experiments / "final_test_2026-11-26.json").write_text(
-        json.dumps({"data": {"evaluation": {"sha256": "saved-test-hash"}}}),
+        json.dumps(
+            {
+                "data": {"evaluation": {"sha256": "saved-test-hash"}},
+                "prediction_file": (
+                    "experiments\\predictions\\final_test_2026-11-26.csv"
+                ),
+            }
+        ),
         encoding="utf-8",
     )
 
@@ -67,6 +75,26 @@ def _write_post_test_inputs(root: Path) -> None:
         }
     )
     daily_wide.to_csv(interim / "daily_wide.csv", index=False)
+    test = pd.DataFrame(
+        {
+            "target_date": targets,
+            "y_next": actual,
+            "price_t": persistence,
+            "aportes_t": 20.0,
+            "aportes_media_hist_t": 10.0,
+            "aportes_ratio_t": 2.0,
+            "volumen_util_t": 500.0,
+        }
+    )
+    test.to_csv(processed / "test.csv", index=False)
+    train = pd.DataFrame(
+        {
+            "target_date": pd.date_range("2020-01-01", periods=20, freq="D"),
+            "y_next": np.full(20, 100.0),
+            "price_t": np.full(20, 98.0),
+        }
+    )
+    train.to_csv(processed / "train.csv", index=False)
 
 
 def test_post_test_uses_saved_predictions_and_never_opens_test_csv(
@@ -107,3 +135,25 @@ def test_post_test_uses_saved_predictions_and_never_opens_test_csv(
         == pd.to_datetime(cases["target_date"]) - pd.Timedelta(days=1)
     ).all()
     assert result["context_variables"]["aportes_ratio_t"].startswith("AporEner /")
+
+
+def test_post_test_v2_corrects_case_dates_and_checks_test_values(tmp_path):
+    _write_post_test_inputs(tmp_path)
+    original_cases = tmp_path / "experiments" / "error_cases_2026-11-26.csv"
+    original_cases.write_text("original stays untouched\n", encoding="utf-8")
+
+    cases_path, evidence_path = run_post_test_v2(tmp_path)
+    cases = pd.read_csv(cases_path)
+    test = pd.read_csv(tmp_path / "data" / "processed" / "test.csv")
+    matched = cases.merge(test, on="target_date", validate="one_to_one")
+
+    assert len(cases) == 15
+    assert (
+        pd.to_datetime(cases["fecha_t"]) + pd.Timedelta(days=1)
+        == pd.to_datetime(cases["target_date"])
+    ).all()
+    assert np.array_equal(matched["y_real"], matched["y_next"])
+    assert "Secuencia de precios desde t−6 hasta t+1" in evidence_path.read_text(
+        encoding="utf-8"
+    )
+    assert original_cases.read_text(encoding="utf-8") == "original stays untouched\n"

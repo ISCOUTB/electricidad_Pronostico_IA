@@ -11,6 +11,7 @@ import pandas as pd
 import pytest
 import yaml
 
+import src.evaluation.explain as explain_module
 from src.evaluation.explain import run_explain
 from src.models.export_model import _read_test_variables
 
@@ -29,6 +30,9 @@ def _write_explain_project(root: Path) -> None:
                 "target_date": dates,
                 "y_next": 100 + values % 7,
                 "price_t": 98 + values % 5,
+                "price_lag_1": 97 + values % 6,
+                "price_lag_2": 96 + values % 7,
+                "price_lag_3": 95 + values % 8,
                 "demand_t": 200 + values,
                 "target_day_of_week": dates.dayofweek,
                 "aportes_ratio_t": 0.5 + values % 4,
@@ -50,7 +54,7 @@ def _write_explain_project(root: Path) -> None:
         "baselines": {"B1": {"persistence_column": "price_t"}},
         "model_comparison": {"random_states": [42, 43, 44, 45, 46]},
         "feature_groups": {
-            "price": ["price_t"],
+            "price": ["price_t", "price_lag_1", "price_lag_2", "price_lag_3"],
             "demand": ["demand_t"],
             "calendar": ["target_day_of_week"],
             "hydro": ["aportes_ratio_t"],
@@ -126,6 +130,33 @@ def test_explain_uses_only_train_and_validation(tmp_path, monkeypatch):
         and len(group["mae_increase_cop_kwh"]["repetitions"]) == 10
         for group in result["feature_groups"].values()
     )
+
+
+def test_price_permutation_keeps_persistence_anchor_fixed(tmp_path, monkeypatch):
+    _write_explain_project(tmp_path)
+    seen_anchors = []
+
+    class RecordingModel:
+        def predict(self, features):
+            seen_anchors.append(features["price_t"].to_numpy(copy=True))
+            return (
+                features["price_t"].to_numpy(dtype=float)
+                + features["aportes_ratio_t"].to_numpy(dtype=float)
+            )
+
+    monkeypatch.setattr(
+        explain_module, "_fit_candidate", lambda *args, **kwargs: RecordingModel()
+    )
+    result = run_explain(tmp_path)
+    expected = pd.read_csv(tmp_path / "data" / "processed" / "val.csv")[
+        "price_t"
+    ].to_numpy()
+
+    assert seen_anchors
+    assert all(np.array_equal(anchor, expected) for anchor in seen_anchors)
+    assert result["anchor"]["permuted"] is False
+    assert len(result["feature_importance"]["hydro"]) == 1
+    assert len(result["feature_importance"]["price_top_3_without_anchor"]) == 3
 
 
 def test_export_reads_only_declared_feature_columns(tmp_path, monkeypatch):
