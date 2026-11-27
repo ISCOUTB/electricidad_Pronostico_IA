@@ -1,0 +1,727 @@
+{
+  "date": "2026-11-26",
+  "created_at_utc": "2026-11-27T03:20:04.743366+00:00",
+  "mode": "final",
+  "primary_model": "HGB-S1",
+  "mase_scale_train_cop_kwh": 18.390698647526808,
+  "data": {
+    "train": {
+      "file": "data/processed/train.csv",
+      "sha256": "45f309bf99ae4c069c84506a29a979a48eaaecf9a4969b5d0a8b4af4335c975a",
+      "rows": 2892
+    },
+    "val": {
+      "file": "data/processed/val.csv",
+      "sha256": "c7c34a7f7e666697b8a0fc6fc84c6b65d51e1571da3cabf39bf140d1a4e2cc07",
+      "rows": 731
+    },
+    "evaluation": {
+      "file": "data/processed/test.csv",
+      "sha256": "09ce85bf552b0c8e9f21ff8140205760c1717f3431535e5f67c27d1cfbe32665",
+      "rows": 678
+    },
+    "fit_rows": 3623,
+    "fit_period": "train+val cronológico"
+  },
+  "commit_hash": "746780e339e1dc5baecc3d7fe8c841f040aa247a",
+  "tag_hashes": {
+    "tag_object": "98ed06ab1f27a972de0fbce203a5fdd16366ca05",
+    "tag_commit": "746780e339e1dc5baecc3d7fe8c841f040aa247a"
+  },
+  "versions": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.1",
+    "pyyaml": "6.0.3"
+  },
+  "results": {
+    "B0": {
+      "metrics": {
+        "mae_cop_kwh": 197.6116803587128,
+        "rmse_cop_kwh": 261.30516589001564,
+        "mase": 10.745197023022708,
+        "median_absolute_error_cop_kwh": 162.49744288987029,
+        "top_30_absolute_error_fraction": 0.15404473489709591,
+        "rho": 4.854537585246105,
+        "mae_without_top_30_cop_kwh": 174.9100229936781,
+        "rho_2025": 3.797431634881111,
+        "rho_2026": 5.778471103467566,
+        "rho_by_year": {
+          "2025": 3.797431634881111,
+          "2026": 5.778471103467566
+        },
+        "mean_year_rho": 4.787951369174339,
+        "rho_by_hydro_regime": {
+          "alto": 5.058297089111567,
+          "bajo": 5.322294698083318,
+          "medio": 4.027913661523433
+        },
+        "rho_by_tipo_dia": {
+          "habil": 4.799411869900342,
+          "no_laboral": 4.968343707537302
+        }
+      },
+      "parameters": {
+        "estimator": "DummyRegressor",
+        "strategy": "mean"
+      }
+    },
+    "B1": {
+      "metrics": {
+        "mae_cop_kwh": 40.706591902654864,
+        "rmse_cop_kwh": 59.97820685033981,
+        "mase": 2.2134336863884783,
+        "median_absolute_error_cop_kwh": 25.92219499999996,
+        "top_30_absolute_error_fraction": 0.19190395301050822,
+        "rho": 1.0,
+        "mae_without_top_30_cop_kwh": 34.41774507716049,
+        "rho_2025": 1.0,
+        "rho_2026": 1.0,
+        "rho_by_year": {
+          "2025": 1.0,
+          "2026": 1.0
+        },
+        "mean_year_rho": 1.0,
+        "rho_by_hydro_regime": {
+          "alto": 1.0,
+          "bajo": 1.0,
+          "medio": 1.0
+        },
+        "rho_by_tipo_dia": {
+          "habil": 1.0,
+          "no_laboral": 1.0
+        }
+      },
+      "parameters": {
+        "estimator": "persistencia",
+        "persistence_column": "price_t"
+      }
+    },
+    "B2": {
+      "metrics": {
+        "mae_cop_kwh": 42.42469825581013,
+        "rmse_cop_kwh": 60.355584945361485,
+        "mase": 2.3068562575525333,
+        "median_absolute_error_cop_kwh": 28.802266243270033,
+        "top_30_absolute_error_fraction": 0.18318124323396323,
+        "rho": 1.0422070793168812,
+        "mae_without_top_30_cop_kwh": 36.25760823388717,
+        "rho_2025": 1.0417470606561336,
+        "rho_2026": 1.0426091455993807,
+        "rho_by_year": {
+          "2025": 1.0417470606561336,
+          "2026": 1.0426091455993807
+        },
+        "mean_year_rho": 1.0421781031277573,
+        "rho_by_hydro_regime": {
+          "alto": 1.0500173061578821,
+          "bajo": 1.0596007674975156,
+          "medio": 1.0112280101203321
+        },
+        "rho_by_tipo_dia": {
+          "habil": 1.0299725718457555,
+          "no_laboral": 1.0674650164646935
+        }
+      },
+      "parameters": {
+        "estimator": "StandardScaler + Ridge",
+        "features": [
+          "price_t",
+          "price_lag_1",
+          "price_lag_2",
+          "price_lag_3",
+          "price_lag_6",
+          "price_mean_7d",
+          "price_mean_14d",
+          "price_mean_30d",
+          "price_std_7d",
+          "price_std_30d",
+          "price_max_30d"
+        ],
+        "alpha": 10.0
+      }
+    },
+    "RF-S1": {
+      "metrics_mean": {
+        "mae_cop_kwh": {
+          "mean": 38.34560907756169,
+          "std": 0.2553120686613572
+        },
+        "rmse_cop_kwh": {
+          "mean": 55.90061966235758,
+          "std": 0.13436013089939516
+        },
+        "mase": {
+          "mean": 2.0850545056763483,
+          "std": 0.013882673712110032
+        },
+        "median_absolute_error_cop_kwh": {
+          "mean": 23.167015143135927,
+          "std": 0.2675570848142036
+        },
+        "top_30_absolute_error_fraction": {
+          "mean": 0.19143730191507027,
+          "std": 0.0017226533431364205
+        },
+        "rho": {
+          "mean": 0.9419999878462144,
+          "std": 0.006272007965488879
+        },
+        "mae_without_top_30_cop_kwh": {
+          "mean": 32.44059258837308,
+          "std": 0.2835728497052213
+        },
+        "rho_2025": {
+          "mean": 0.957063438029979,
+          "std": 0.006671666313993723
+        },
+        "rho_2026": {
+          "mean": 0.9288342058164811,
+          "std": 0.006493762508499101
+        },
+        "mean_year_rho": {
+          "mean": 0.94294882192323,
+          "std": 0.006276862203845983
+        }
+      },
+      "subgroups_mean": {
+        "rho_by_year": {
+          "2025": {
+            "mean": 0.957063438029979,
+            "std": 0.006671666313993723
+          },
+          "2026": {
+            "mean": 0.9288342058164811,
+            "std": 0.006493762508499101
+          }
+        },
+        "rho_by_hydro_regime": {
+          "alto": {
+            "mean": 0.9804717082490042,
+            "std": 0.01757419155052603
+          },
+          "bajo": {
+            "mean": 0.9461300197297255,
+            "std": 0.001955845800369874
+          },
+          "medio": {
+            "mean": 0.8968591672411532,
+            "std": 0.0018096960189519305
+          }
+        },
+        "rho_by_tipo_dia": {
+          "habil": {
+            "mean": 0.9431266383570241,
+            "std": 0.004315910690437214
+          },
+          "no_laboral": {
+            "mean": 0.9396740366089661,
+            "std": 0.01401925310128358
+          }
+        }
+      },
+      "seed_metrics": [
+        {
+          "seed": 42,
+          "metrics": {
+            "mae_cop_kwh": 38.243887993422966,
+            "rmse_cop_kwh": 55.8270240061238,
+            "mase": 2.0795233898613215,
+            "median_absolute_error_cop_kwh": 23.427496554155283,
+            "top_30_absolute_error_fraction": 0.1917678314559136,
+            "rho": 0.9395011030370419,
+            "mae_without_top_30_cop_kwh": 32.34095629159627,
+            "rho_2025": 0.9545306380106605,
+            "rho_2026": 0.926364963636243,
+            "rho_by_year": {
+              "2025": 0.9545306380106605,
+              "2026": 0.926364963636243
+            },
+            "mean_year_rho": 0.9404478008234518,
+            "rho_by_hydro_regime": {
+              "alto": 0.9775826322686978,
+              "bajo": 0.9440865332012696,
+              "medio": 0.894162836668666
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.9412617547658401,
+              "no_laboral": 0.9358662668321409
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "mae_cop_kwh": 38.443147129815564,
+            "rmse_cop_kwh": 55.99772272433483,
+            "mase": 2.090358167822266,
+            "median_absolute_error_cop_kwh": 22.97141593807291,
+            "top_30_absolute_error_fraction": 0.19159023135365066,
+            "rho": 0.9443961121026277,
+            "mae_without_top_30_cop_kwh": 32.51660344008749,
+            "rho_2025": 0.9623605723213792,
+            "rho_2026": 0.9286947844096661,
+            "rho_by_year": {
+              "2025": 0.9623605723213792,
+              "2026": 0.9286947844096661
+            },
+            "mean_year_rho": 0.9455276783655227,
+            "rho_by_hydro_regime": {
+              "alto": 0.9853484451409689,
+              "bajo": 0.9473933979864307,
+              "medio": 0.8981881932593111
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.9401954576073448,
+              "no_laboral": 0.9530682934284341
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "mae_cop_kwh": 38.184671761952366,
+            "rmse_cop_kwh": 55.817438461906896,
+            "mase": 2.076303488725126,
+            "median_absolute_error_cop_kwh": 22.801185340219988,
+            "top_30_absolute_error_fraction": 0.19244595102830597,
+            "rho": 0.9380463943841484,
+            "mae_without_top_30_cop_kwh": 32.26378750715028,
+            "rho_2025": 0.9542224578154026,
+            "rho_2026": 0.9239081642551324,
+            "rho_by_year": {
+              "2025": 0.9542224578154026,
+              "2026": 0.9239081642551324
+            },
+            "mean_year_rho": 0.9390653110352676,
+            "rho_by_hydro_regime": {
+              "alto": 0.9699977592558985,
+              "bajo": 0.944082727846796,
+              "medio": 0.897121931275337
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.940291715077459,
+              "no_laboral": 0.9334109671646899
+            }
+          }
+        },
+        {
+          "seed": 45,
+          "metrics": {
+            "mae_cop_kwh": 38.11088154678267,
+            "rmse_cop_kwh": 55.77446671894652,
+            "mase": 2.0722911226598693,
+            "median_absolute_error_cop_kwh": 23.34116791192467,
+            "top_30_absolute_error_fraction": 0.19288292926189518,
+            "rho": 0.9362336605805877,
+            "mae_without_top_30_cop_kwh": 32.18401451604937,
+            "rho_2025": 0.9488708524212981,
+            "rho_2026": 0.9251884809429214,
+            "rho_by_year": {
+              "2025": 0.9488708524212981,
+              "2026": 0.9251884809429214
+            },
+            "mean_year_rho": 0.9370296666821097,
+            "rho_by_hydro_regime": {
+              "alto": 0.9617195553610723,
+              "bajo": 0.946724919008169,
+              "medio": 0.8961105838982042
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.9433864358273651,
+              "no_laboral": 0.9214668750731266
+            }
+          }
+        },
+        {
+          "seed": 46,
+          "metrics": {
+            "mae_cop_kwh": 38.74545695583489,
+            "rmse_cop_kwh": 56.086446400475864,
+            "mase": 2.1067963593131576,
+            "median_absolute_error_cop_kwh": 23.293809971306793,
+            "top_30_absolute_error_fraction": 0.18849956647558588,
+            "rho": 0.9518226691266661,
+            "mae_without_top_30_cop_kwh": 32.89760118698197,
+            "rho_2025": 0.9653326695811539,
+            "rho_2026": 0.9400146358384428,
+            "rho_by_year": {
+              "2025": 0.9653326695811539,
+              "2026": 0.9400146358384428
+            },
+            "mean_year_rho": 0.9526736527097983,
+            "rho_by_hydro_regime": {
+              "alto": 1.007710149218383,
+              "bajo": 0.9483625206059627,
+              "medio": 0.8987122911042479
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.9504978285071116,
+              "no_laboral": 0.9545577805464386
+            }
+          }
+        }
+      ],
+      "parameters": {
+        "feature_set": "S1",
+        "feature_columns": [
+          "price_t",
+          "price_lag_1",
+          "price_lag_2",
+          "price_lag_3",
+          "price_lag_6",
+          "price_mean_7d",
+          "price_mean_14d",
+          "price_mean_30d",
+          "price_std_7d",
+          "price_std_30d",
+          "price_max_30d",
+          "demand_t",
+          "demand_mean_7d",
+          "target_day_of_week",
+          "target_is_non_working",
+          "target_month",
+          "aportes_t",
+          "aportes_media_hist_t",
+          "aportes_ratio_t",
+          "aportes_ratio_mean_7d",
+          "aportes_ratio_mean_30d",
+          "volumen_util_t",
+          "volumen_util_change_7d"
+        ],
+        "target_form": "delta",
+        "hyperparameters": {
+          "n_estimators": 200,
+          "min_samples_leaf": 10,
+          "max_features": 0.3,
+          "max_depth": 6
+        },
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    },
+    "HGB-S1": {
+      "metrics_mean": {
+        "mae_cop_kwh": {
+          "mean": 38.17872939119786,
+          "std": 0.0
+        },
+        "rmse_cop_kwh": {
+          "mean": 56.052243482565885,
+          "std": 0.0
+        },
+        "mase": {
+          "mean": 2.0759803704538524,
+          "std": 0.0
+        },
+        "median_absolute_error_cop_kwh": {
+          "mean": 24.118687999885857,
+          "std": 0.0
+        },
+        "top_30_absolute_error_fraction": {
+          "mean": 0.19462989288344557,
+          "std": 0.0
+        },
+        "rho": {
+          "mean": 0.9379004138321848,
+          "std": 0.0
+        },
+        "mae_without_top_30_cop_kwh": {
+          "mean": 32.171526239518656,
+          "std": 0.0
+        },
+        "rho_2025": {
+          "mean": 0.9498542187187888,
+          "std": 0.0
+        },
+        "rho_2026": {
+          "mean": 0.9274525292079427,
+          "std": 1.2412670766236366e-16
+        },
+        "mean_year_rho": {
+          "mean": 0.9386533739633658,
+          "std": 0.0
+        }
+      },
+      "subgroups_mean": {
+        "rho_by_year": {
+          "2025": {
+            "mean": 0.9498542187187888,
+            "std": 0.0
+          },
+          "2026": {
+            "mean": 0.9274525292079427,
+            "std": 1.2412670766236366e-16
+          }
+        },
+        "rho_by_hydro_regime": {
+          "alto": {
+            "mean": 0.9521598474776816,
+            "std": 0.0
+          },
+          "bajo": {
+            "mean": 0.9570135032469818,
+            "std": 0.0
+          },
+          "medio": {
+            "mean": 0.8980007961368394,
+            "std": 1.2412670766236366e-16
+          }
+        },
+        "rho_by_tipo_dia": {
+          "habil": {
+            "mean": 0.9399771499888241,
+            "std": 1.2412670766236366e-16
+          },
+          "no_laboral": {
+            "mean": 0.9336130265842071,
+            "std": 0.0
+          }
+        }
+      },
+      "seed_metrics": [
+        {
+          "seed": 42,
+          "metrics": {
+            "mae_cop_kwh": 38.17872939119786,
+            "rmse_cop_kwh": 56.052243482565885,
+            "mase": 2.0759803704538524,
+            "median_absolute_error_cop_kwh": 24.118687999885857,
+            "top_30_absolute_error_fraction": 0.19462989288344557,
+            "rho": 0.9379004138321848,
+            "mae_without_top_30_cop_kwh": 32.171526239518656,
+            "rho_2025": 0.9498542187187888,
+            "rho_2026": 0.9274525292079429,
+            "rho_by_year": {
+              "2025": 0.9498542187187888,
+              "2026": 0.9274525292079429
+            },
+            "mean_year_rho": 0.9386533739633658,
+            "rho_by_hydro_regime": {
+              "alto": 0.9521598474776816,
+              "bajo": 0.9570135032469818,
+              "medio": 0.8980007961368393
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.939977149988824,
+              "no_laboral": 0.9336130265842071
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "metrics": {
+            "mae_cop_kwh": 38.17872939119786,
+            "rmse_cop_kwh": 56.052243482565885,
+            "mase": 2.0759803704538524,
+            "median_absolute_error_cop_kwh": 24.118687999885857,
+            "top_30_absolute_error_fraction": 0.19462989288344557,
+            "rho": 0.9379004138321848,
+            "mae_without_top_30_cop_kwh": 32.171526239518656,
+            "rho_2025": 0.9498542187187888,
+            "rho_2026": 0.9274525292079429,
+            "rho_by_year": {
+              "2025": 0.9498542187187888,
+              "2026": 0.9274525292079429
+            },
+            "mean_year_rho": 0.9386533739633658,
+            "rho_by_hydro_regime": {
+              "alto": 0.9521598474776816,
+              "bajo": 0.9570135032469818,
+              "medio": 0.8980007961368393
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.939977149988824,
+              "no_laboral": 0.9336130265842071
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "metrics": {
+            "mae_cop_kwh": 38.17872939119786,
+            "rmse_cop_kwh": 56.052243482565885,
+            "mase": 2.0759803704538524,
+            "median_absolute_error_cop_kwh": 24.118687999885857,
+            "top_30_absolute_error_fraction": 0.19462989288344557,
+            "rho": 0.9379004138321848,
+            "mae_without_top_30_cop_kwh": 32.171526239518656,
+            "rho_2025": 0.9498542187187888,
+            "rho_2026": 0.9274525292079429,
+            "rho_by_year": {
+              "2025": 0.9498542187187888,
+              "2026": 0.9274525292079429
+            },
+            "mean_year_rho": 0.9386533739633658,
+            "rho_by_hydro_regime": {
+              "alto": 0.9521598474776816,
+              "bajo": 0.9570135032469818,
+              "medio": 0.8980007961368393
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.939977149988824,
+              "no_laboral": 0.9336130265842071
+            }
+          }
+        },
+        {
+          "seed": 45,
+          "metrics": {
+            "mae_cop_kwh": 38.17872939119786,
+            "rmse_cop_kwh": 56.052243482565885,
+            "mase": 2.0759803704538524,
+            "median_absolute_error_cop_kwh": 24.118687999885857,
+            "top_30_absolute_error_fraction": 0.19462989288344557,
+            "rho": 0.9379004138321848,
+            "mae_without_top_30_cop_kwh": 32.171526239518656,
+            "rho_2025": 0.9498542187187888,
+            "rho_2026": 0.9274525292079429,
+            "rho_by_year": {
+              "2025": 0.9498542187187888,
+              "2026": 0.9274525292079429
+            },
+            "mean_year_rho": 0.9386533739633658,
+            "rho_by_hydro_regime": {
+              "alto": 0.9521598474776816,
+              "bajo": 0.9570135032469818,
+              "medio": 0.8980007961368393
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.939977149988824,
+              "no_laboral": 0.9336130265842071
+            }
+          }
+        },
+        {
+          "seed": 46,
+          "metrics": {
+            "mae_cop_kwh": 38.17872939119786,
+            "rmse_cop_kwh": 56.052243482565885,
+            "mase": 2.0759803704538524,
+            "median_absolute_error_cop_kwh": 24.118687999885857,
+            "top_30_absolute_error_fraction": 0.19462989288344557,
+            "rho": 0.9379004138321848,
+            "mae_without_top_30_cop_kwh": 32.171526239518656,
+            "rho_2025": 0.9498542187187888,
+            "rho_2026": 0.9274525292079429,
+            "rho_by_year": {
+              "2025": 0.9498542187187888,
+              "2026": 0.9274525292079429
+            },
+            "mean_year_rho": 0.9386533739633658,
+            "rho_by_hydro_regime": {
+              "alto": 0.9521598474776816,
+              "bajo": 0.9570135032469818,
+              "medio": 0.8980007961368393
+            },
+            "rho_by_tipo_dia": {
+              "habil": 0.939977149988824,
+              "no_laboral": 0.9336130265842071
+            }
+          }
+        }
+      ],
+      "parameters": {
+        "feature_set": "S1",
+        "feature_columns": [
+          "price_t",
+          "price_lag_1",
+          "price_lag_2",
+          "price_lag_3",
+          "price_lag_6",
+          "price_mean_7d",
+          "price_mean_14d",
+          "price_mean_30d",
+          "price_std_7d",
+          "price_std_30d",
+          "price_max_30d",
+          "demand_t",
+          "demand_mean_7d",
+          "target_day_of_week",
+          "target_is_non_working",
+          "target_month",
+          "aportes_t",
+          "aportes_media_hist_t",
+          "aportes_ratio_t",
+          "aportes_ratio_mean_7d",
+          "aportes_ratio_mean_30d",
+          "volumen_util_t",
+          "volumen_util_change_7d"
+        ],
+        "target_form": "delta",
+        "hyperparameters": {
+          "min_samples_leaf": 10,
+          "max_leaf_nodes": 31,
+          "max_iter": 100,
+          "learning_rate": 0.03,
+          "l2_regularization": 0.0
+        },
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ]
+      }
+    }
+  },
+  "success_criteria": {
+    "RF-S1": {
+      "criterion_i": {
+        "model_mae_cop_kwh": 38.34560907756169,
+        "B1_mae_cop_kwh": 40.706591902654864,
+        "ratio_model_to_B1": 0.9419999878462144,
+        "threshold": 0.9,
+        "passed": false
+      },
+      "criterion_ii": {
+        "source": "experiments/compare_models_2026-11-26.json",
+        "fold_rho": [
+          1.160098758882723,
+          0.9574481315632029,
+          0.954700222179032,
+          0.9508238328292117,
+          0.9938361312804401
+        ],
+        "folds_better_than_persistence": 4,
+        "fold_count": 5,
+        "fold_5_rho": 0.9938361312804401,
+        "passed": true
+      }
+    },
+    "HGB-S1": {
+      "criterion_i": {
+        "model_mae_cop_kwh": 38.17872939119786,
+        "B1_mae_cop_kwh": 40.706591902654864,
+        "ratio_model_to_B1": 0.9379004138321848,
+        "threshold": 0.9,
+        "passed": false
+      },
+      "criterion_ii": {
+        "source": "experiments/compare_models_2026-11-26.json",
+        "fold_rho": [
+          1.1023602502970968,
+          0.9550734164549588,
+          0.9592234217255917,
+          0.9612685763360348,
+          0.9735088245396455
+        ],
+        "folds_better_than_persistence": 4,
+        "fold_count": 5,
+        "fold_5_rho": 0.9735088245396455,
+        "passed": true
+      }
+    },
+    "threshold_source": "Hito 1: MAE modelo / MAE B1 <= 0.90; 4 de 5 pliegues"
+  },
+  "prediction_aggregation": "Para RF-S1 y HGB-S1, cada fila contiene la media de las predicciones de las cinco semillas; métricas y criterios usan la media de las métricas por semilla.",
+  "prediction_file": "experiments\\predictions\\final_test_2026-11-26.csv",
+  "report_file": "experiments\\report_final_2026-11-26.md"
+}

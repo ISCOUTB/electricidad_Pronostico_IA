@@ -86,3 +86,15 @@ def tune_estimator(
     )
     search.fit(X_train, y_train)
     return search
+
+
+def fit_frozen_estimator(
+    estimator: Any,
+    X_train: pd.DataFrame,
+    y_train: np.ndarray,
+    parameters: dict[str, Any],
+) -> Any:
+    """Ajusta un estimador con parámetros congelados, sin volver a buscar."""
+    fitted = estimator.set_params(**parameters)
+    fitted.fit(X_train, y_train)
+    return fitted

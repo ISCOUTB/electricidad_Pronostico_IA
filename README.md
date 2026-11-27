@@ -52,3 +52,12 @@ python -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m src.evaluation.report_compare
 ```
+
+## Validar candidatos congelados
+
+```powershell
+.\.venv\Scripts\python.exe -m src.models.final_test --dry-run
+.\.venv\Scripts\python.exe -m src.models.final_test --final
+```
+
+`--dry-run` reajusta solo con train y valida en val; `--final` evalúa una sola vez en test y se bloquea si ya existe un resultado `final_test_*.json`.
