@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-26",
+  "created_at_utc": "2026-11-27T03:40:22.072264+00:00",
+  "dataset": "validation only",
+  "fit_dataset": "train only",
+  "model": "HGB-S1",
+  "target_form": "delta",
+  "loss": "absolute_error",
+  "hyperparameters": {
+    "min_samples_leaf": 10,
+    "max_leaf_nodes": 31,
+    "max_iter": 100,
+    "learning_rate": 0.03,
+    "l2_regularization": 0.0
+  },
+  "seed": 42,
+  "repetitions": 10,
+  "metric": "aumento del MAE (MAE permutado - MAE original), COP/kWh",
+  "baseline_validation_mae_cop_kwh": 64.52187808780299,
+  "feature_groups": {
+    "price": {
+      "columns": [
+        "price_t",
+        "price_lag_1",
+        "price_lag_2",
+        "price_lag_3",
+        "price_lag_6",
+        "price_mean_7d",
+        "price_mean_14d",
+        "price_mean_30d",
+        "price_std_7d",
+        "price_std_30d",
+        "price_max_30d"
+      ],
+      "mae_increase_cop_kwh": {
+        "mean": 314.7562850579075,
+        "std": 9.457047385239129,
+        "repetitions": [
+          314.20266477872434,
+          310.38395792670167,
+          323.33382160909775,
+          308.89044625156214,
+          313.956431229057,
+          304.12070850450556,
+          302.8390512107822,
+          334.1360326746103,
+          314.17393833010215,
+          321.52579806393226
+        ]
+      }
+    },
+    "demand": {
+      "columns": [
+        "demand_t",
+        "demand_mean_7d"
+      ],
+      "mae_increase_cop_kwh": {
+        "mean": -0.008223538903352789,
+        "std": 0.06899614643764104,
+        "repetitions": [
+          0.12078193129681836,
+          -0.015806358699748557,
+          0.027720575642035783,
+          -0.075184987175831,
+          0.06570324437896602,
+          -0.08206436358572944,
+          0.024236805196352407,
+          -0.00546934888129158,
+          -0.08670681708052541,
+          -0.055446070124574476
+        ]
+      }
+    },
+    "calendar": {
+      "columns": [
+        "target_day_of_week",
+        "target_is_non_working",
+        "target_month"
+      ],
+      "mae_increase_cop_kwh": {
+        "mean": 1.3207403317881827,
+        "std": 0.2080176840406809,
+        "repetitions": [
+          1.065538657797788,
+          1.5648307531895114,
+          1.611732105097147,
+          1.3841035700623365,
+          1.0868854243452546,
+          1.4958718622199711,
+          1.2515378277798703,
+          1.3896513479832464,
+          1.3213724328163323,
+          1.0358793365903693
+        ]
+      }
+    },
+    "hydro": {
+      "columns": [
+        "aportes_t",
+        "aportes_media_hist_t",
+        "aportes_ratio_t",
+        "aportes_ratio_mean_7d",
+        "aportes_ratio_mean_30d",
+        "volumen_util_t",
+        "volumen_util_change_7d"
+      ],
+      "mae_increase_cop_kwh": {
+        "mean": 1.7603019349410771,
+        "std": 0.22670563257845136,
+        "repetitions": [
+          1.8851619021444748,
+          1.8883437766340307,
+          1.4891205274214627,
+          1.8367105539407902,
+          1.3597710002162415,
+          1.8081981445340745,
+          1.7773251201642069,
+          2.1802816390939483,
+          1.6603122918806577,
+          1.7177943933808848
+        ]
+      }
+    }
+  },
+  "data": {
+    "train_sha256": "45f309bf99ae4c069c84506a29a979a48eaaecf9a4969b5d0a8b4af4335c975a",
+    "val_sha256": "c7c34a7f7e666697b8a0fc6fc84c6b65d51e1571da3cabf39bf140d1a4e2cc07",
+    "train_rows": 2892,
+    "val_rows": 731
+  },
+  "versions": {
+    "python": "3.12.0",
+    "numpy": "2.5.5",
+    "pandas": "3.0.3",
+    "scikit_learn": "1.9.1",
+    "pyyaml": "6.0.3"
+  }
+}

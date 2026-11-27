@@ -61,3 +61,13 @@ python -m venv .venv
 ```
 
 `--dry-run` reajusta solo con train y valida en val; `--final` evalúa una sola vez en test y se bloquea si ya existe un resultado `final_test_*.json`.
+
+## Análisis posterior y exportación
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.post_test
+.\.venv\Scripts\python.exe -m src.evaluation.explain
+.\.venv\Scripts\python.exe -m src.models.export_model
+```
+
+El análisis posterior usa predicciones guardadas y `data/interim/daily_wide.csv` para variables disponibles en t; no lee `data/processed/test.csv`. La explicación usa train y validación. La exportación es el único script que lee `test.csv`, limitado a las variables S1 y sin leer `y_next`, solo para reproducir las predicciones ya guardadas.

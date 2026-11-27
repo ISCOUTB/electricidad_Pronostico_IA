@@ -1,0 +1,190 @@
+{
+  "date": "2026-11-26",
+  "created_at_utc": "2026-11-27T03:40:12.398534+00:00",
+  "source_files": {
+    "final_result": "experiments\\final_test_2026-11-26.json",
+    "predictions": "experiments\\predictions\\final_test_2026-11-26.csv",
+    "context": "data/interim/daily_wide.csv (solo observaciones hasta t)",
+    "validation_groups": "data/processed/val.csv (solo columnas de grupos)"
+  },
+  "bootstrap": {
+    "method": "moving block bootstrap; percentile interval",
+    "primary_block_days": 14,
+    "sensitivity_block_days": [
+      7,
+      30
+    ],
+    "replicates": 2000,
+    "seed": 42,
+    "models": {
+      "14": {
+        "HGB": {
+          "block_length_days": 14,
+          "replicates": 2000,
+          "seed": 42,
+          "rho_vs_B1": {
+            "estimate": 0.9379004138321848,
+            "ci_95_percentile": [
+              0.9187673610304566,
+              0.9559766254628106
+            ]
+          },
+          "mae_difference_vs_B1_cop_kwh": {
+            "estimate": -2.527862511457002,
+            "ci_95_percentile": [
+              -3.388316858623448,
+              -1.6128993725337755
+            ]
+          }
+        },
+        "RF": {
+          "block_length_days": 14,
+          "replicates": 2000,
+          "seed": 42,
+          "rho_vs_B1": {
+            "estimate": 0.9407330448046868,
+            "ci_95_percentile": [
+              0.920194504540857,
+              0.9664003698067685
+            ]
+          },
+          "mae_difference_vs_B1_cop_kwh": {
+            "estimate": -2.4125557584485477,
+            "ci_95_percentile": [
+              -3.384898271220792,
+              -1.2194725935606574
+            ]
+          }
+        }
+      },
+      "7": {
+        "HGB": {
+          "block_length_days": 7,
+          "replicates": 2000,
+          "seed": 42,
+          "rho_vs_B1": {
+            "estimate": 0.9379004138321848,
+            "ci_95_percentile": [
+              0.918725052973862,
+              0.9560601912785393
+            ]
+          },
+          "mae_difference_vs_B1_cop_kwh": {
+            "estimate": -2.527862511457002,
+            "ci_95_percentile": [
+              -3.3541013701173354,
+              -1.7114757358448227
+            ]
+          }
+        },
+        "RF": {
+          "block_length_days": 7,
+          "replicates": 2000,
+          "seed": 42,
+          "rho_vs_B1": {
+            "estimate": 0.9407330448046868,
+            "ci_95_percentile": [
+              0.918879285193476,
+              0.9636792587904398
+            ]
+          },
+          "mae_difference_vs_B1_cop_kwh": {
+            "estimate": -2.4125557584485477,
+            "ci_95_percentile": [
+              -3.3926212629382837,
+              -1.3695003028788364
+            ]
+          }
+        }
+      },
+      "30": {
+        "HGB": {
+          "block_length_days": 30,
+          "replicates": 2000,
+          "seed": 42,
+          "rho_vs_B1": {
+            "estimate": 0.9379004138321848,
+            "ci_95_percentile": [
+              0.9185762776121633,
+              0.958297813175425
+            ]
+          },
+          "mae_difference_vs_B1_cop_kwh": {
+            "estimate": -2.527862511457002,
+            "ci_95_percentile": [
+              -3.3700637380178,
+              -1.4682858132267878
+            ]
+          }
+        },
+        "RF": {
+          "block_length_days": 30,
+          "replicates": 2000,
+          "seed": 42,
+          "rho_vs_B1": {
+            "estimate": 0.9407330448046868,
+            "ci_95_percentile": [
+              0.9225907794050932,
+              0.9673102498608074
+            ]
+          },
+          "mae_difference_vs_B1_cop_kwh": {
+            "estimate": -2.4125557584485477,
+            "ci_95_percentile": [
+              -3.3805528092174986,
+              -1.0891166677288775
+            ]
+          }
+        }
+      }
+    }
+  },
+  "case_selection": {
+    "top_absolute_HGB": 10,
+    "top_deterioration_vs_B1": 5,
+    "random_improvements": 5,
+    "random_seed": 42,
+    "sampling": "sin reemplazo dentro de la muestra aleatoria; las categorías se conservan si coinciden",
+    "unique_days": 20
+  },
+  "group_counts": {
+    "val": {
+      "hydro_regime": {
+        "alto": 161,
+        "bajo": 377,
+        "medio": 193
+      },
+      "tipo_dia": {
+        "habil": 489,
+        "no_laboral": 242
+      },
+      "year": {
+        "2023": 365,
+        "2024": 366
+      }
+    },
+    "test": {
+      "hydro_regime": {
+        "alto": 296,
+        "bajo": 182,
+        "medio": 200
+      },
+      "tipo_dia": {
+        "habil": 452,
+        "no_laboral": 226
+      },
+      "year": {
+        "2025": 365,
+        "2026": 313
+      }
+    }
+  },
+  "case_file": "experiments\\error_cases_2026-11-26.csv",
+  "original_test_sha256": "09ce85bf552b0c8e9f21ff8140205760c1717f3431535e5f67c27d1cfbe32665",
+  "context_variables": {
+    "PPPrecBolsNaci(t)": "data/interim/daily_wide.csv: PPPrecBolsNaci, fecha t = target_date - 1 día",
+    "cambio_precio_7d": "derivado como PPPrecBolsNaci(t) - PPPrecBolsNaci(t-7), a partir de la serie diaria fuente",
+    "aportes_ratio_t": "AporEner / AporEnerMediHist en fecha t",
+    "volumen_util_t": "VoluUtilDiarEner en fecha t"
+  }
+}

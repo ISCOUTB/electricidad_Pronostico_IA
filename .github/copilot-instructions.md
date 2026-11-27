@@ -342,6 +342,8 @@ Si falta uno de los nueve componentes obligatorios, su criterio no puede superar
 
 Anotar aquí cada decisión relevante, y **obligatoriamente** cualquier cambio de métrica, umbral o partición posterior al Hito 1, con justificación escrita.
 
+**2026-11-26 —** Análisis posterior a la prueba, declarado antes de calcularlo (descriptivo; no cambia métrica, umbral, partición ni selección): 1) Incertidumbre: bootstrap por bloques móviles de 14 días, 2.000 remuestreos, semilla 42, sobre los errores absolutos guardados; intervalo del 95 % para ρ de HGB-S1 y RF-S1 respecto de B1 y para la diferencia de MAE; sensibilidad con bloques de 7 y 30 días; se reporta tal cual. 2) Casos de error: los 10 días de mayor error absoluto de HGB-S1; los 5 de mayor empeoramiento frente a B1 (|e_HGB| − |e_B1|); 5 elegidos al azar (semilla 42) entre los días con mejora; sin reemplazos ni exclusiones posteriores. 3) Explicabilidad: importancia por permutación agrupada por grupo de variables (price, demand, calendar, hydro) sobre VALIDACIÓN, con un modelo ajustado SOLO con train y los hiperparámetros congelados (misma ruta de código que --dry-run), 10 repeticiones, métrica = aumento del MAE. 4) Exportación: HGB-S1 reajustado con train+val y los hiperparámetros congelados, guardado con joblib en models/; se verifica que reproduce las predicciones de prueba ya guardadas (tolerancia 1e-9), leyendo SOLO columnas de variables de test.csv (nunca el objetivo) y sin calcular métricas nuevas.
+
 | Fecha | Decisión o cambio | Justificación | Quién |
 |---|---|---|---|
 | 2026-11-05 | Se elige la Ruta C (Aprendizaje automático) con dataset crudo construido desde APIs gratuitas | Decisión del equipo | |
