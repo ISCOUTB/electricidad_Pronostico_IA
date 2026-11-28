@@ -155,3 +155,6 @@ holidays:
   package: holidays
   version: "0.108"
   license: MIT
+
+repository:
+  url: "https://github.com/ISCOUTB/electricidad_Pronostico_IA"

@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#1F3A5F"
+backgroundColor = "#F7F9FC"
+secondaryBackgroundColor = "#EDF3F8"
+textColor = "#172B4D"
+borderColor = "#C7D3E0"
+linkColor = "#1F3A5F"
+codeBackgroundColor = "#E7EEF5"
+baseRadius = "medium"
+buttonRadius = "medium"
+showWidgetBorder = true
+showSidebarBorder = true

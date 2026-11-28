@@ -348,6 +348,12 @@ Anotar aquí cada decisión relevante, y **obligatoriamente** cualquier cambio d
 
 **2026-11-27 —** Prototipo: app Streamlit local que carga models/hgb_s1_final.joblib y models/model_card.json. Modo (a): elegir una fecha t del dataset y ver el pronóstico de t+1 frente a la persistencia y, solo como dato informativo, el valor real. Modo (b): editar las 23 variables de entrada de esa fecha y ver el pronóstico (escenario hipotético, con aviso si algún valor sale del rango de entrenamiento). Sin llamadas a APIs en ejecución. El aviso de umbral no alcanzado y de 'no es asesoría financiera' es permanente. El valor real nunca entra en la ruta de predicción. La app puede leer test.csv para ofrecer fechas.
 
+**2026-11-27 —** Análisis exploratorio post hoc sobre la prueba ya evaluada (descriptivo; no cambia selección, modelo, criterio de éxito ni umbral; se reporta como exploratorio). 1) Tipo de transición según el calendario de t y de t+1 (laboral/no laboral, festivos con la librería holidays del proyecto): lab→lab, lab→no lab, no lab→lab, no lab→no lab. 2) Clasificación derivada de dirección: 'sube' si el cambio > +τ, 'baja' si < −τ, 'estable' en otro caso, con τ = mediana de |cambio diario| en TRAIN, calculada solo con train e impresa antes de cualquier resultado. Cambio real = y(t+1) − y(t); cambio predicho = predicción − y(t); la persistencia predice siempre 'estable'. 3) El patrón de calendario de docs/errores.md es una hipótesis surgida de 20 casos; este análisis la contrasta en los 678 días.
+
+**2026-11-27 —** Mejora visual del prototipo: solo presentación; el modelo, la lógica de predicción y el banner de umbral no alcanzado no cambian.
+
+**2026-11-27 —** Cuadernos de documentación (notebooks/): leen artefactos y datos ya generados. El EDA usa solo TRAIN para cualquier decisión; las secciones con datos de validación o de prueba están rotuladas ('validación' o 'post hoc: prueba ya evaluada'). Ningún cuaderno modifica experiments/ ni models/.
+
 | Fecha | Decisión o cambio | Justificación | Quién |
 |---|---|---|---|
 | 2026-11-05 | Se elige la Ruta C (Aprendizaje automático) con dataset crudo construido desde APIs gratuitas | Decisión del equipo | |

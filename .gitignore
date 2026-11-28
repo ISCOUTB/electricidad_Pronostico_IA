@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 .agents
 .claude
+.github
 
 # Datos crudos: conservar solo muestras pequeñas seleccionadas manualmente.
 data/raw/*

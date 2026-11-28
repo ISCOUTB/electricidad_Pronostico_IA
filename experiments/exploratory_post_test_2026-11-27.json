@@ -1,0 +1,347 @@
+{
+  "fecha_analisis": "2026-11-27",
+  "naturaleza": "Exploratorio post hoc; no modifica selección, modelo, criterio de éxito ni umbral.",
+  "tau_cop_kwh": 9.995745,
+  "tau_definicion": "mediana de |y_next - price_t| en TRAIN",
+  "n_prueba": 678,
+  "transiciones": {
+    "lab→lab": {
+      "n": 350,
+      "fraccion_dias": 0.5162241887905604,
+      "poco_fiable": false,
+      "MAE": {
+        "B1": 35.920274057142855,
+        "HGB-S1": 35.86190101404032,
+        "RF-S1": 35.84019523887157
+      },
+      "rho_vs_B1": {
+        "HGB-S1": {
+          "estimate": 0.998374927679848,
+          "ci_95_percentile": [
+            0.9807739224808835,
+            1.0215246417555586
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        },
+        "RF-S1": {
+          "estimate": 0.9977706512443671,
+          "ci_95_percentile": [
+            0.982907788582178,
+            1.0181945895191686
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        }
+      },
+      "mediana_abs_cambio_predicho_real_HGB-S1": 0.17817991617350498,
+      "fraccion_signo_correcto_HGB-S1": 0.5538461538461539,
+      "mediana_abs_cambio_predicho_real_RF-S1": 0.17639609952491964,
+      "fraccion_signo_correcto_RF-S1": 0.5538461538461539
+    },
+    "lab→no lab": {
+      "n": 102,
+      "fraccion_dias": 0.1504424778761062,
+      "poco_fiable": false,
+      "MAE": {
+        "B1": 44.102962058823536,
+        "HGB-S1": 40.27456075118113,
+        "RF-S1": 40.36405474132576
+      },
+      "rho_vs_B1": {
+        "HGB-S1": {
+          "estimate": 0.9131940094514247,
+          "ci_95_percentile": [
+            0.8728610662119877,
+            0.9513892204220672
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        },
+        "RF-S1": {
+          "estimate": 0.9152232153361739,
+          "ci_95_percentile": [
+            0.8711172120664846,
+            0.9672698843990907
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        }
+      },
+      "mediana_abs_cambio_predicho_real_HGB-S1": 0.15589493882051092,
+      "fraccion_signo_correcto_HGB-S1": 0.7432432432432432,
+      "mediana_abs_cambio_predicho_real_RF-S1": 0.14351569787684137,
+      "fraccion_signo_correcto_RF-S1": 0.8648648648648649
+    },
+    "no lab→lab": {
+      "n": 102,
+      "fraccion_dias": 0.1504424778761062,
+      "poco_fiable": false,
+      "MAE": {
+        "B1": 59.02808833333333,
+        "HGB-S1": 48.2871869600083,
+        "RF-S1": 48.711623399143555
+      },
+      "rho_vs_B1": {
+        "HGB-S1": {
+          "estimate": 0.8180374517183947,
+          "ci_95_percentile": [
+            0.7099389656200501,
+            0.8778498579836248
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        },
+        "RF-S1": {
+          "estimate": 0.825227866504292,
+          "ci_95_percentile": [
+            0.741991596853101,
+            0.8871216107781269
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        }
+      },
+      "mediana_abs_cambio_predicho_real_HGB-S1": 0.3019379726331015,
+      "fraccion_signo_correcto_HGB-S1": 0.8192771084337349,
+      "mediana_abs_cambio_predicho_real_RF-S1": 0.38121192856566155,
+      "fraccion_signo_correcto_RF-S1": 0.8554216867469879
+    },
+    "no lab→no lab": {
+      "n": 124,
+      "fraccion_dias": 0.18289085545722714,
+      "poco_fiable": false,
+      "MAE": {
+        "B1": 36.35166330645161,
+        "HGB-S1": 34.67915246594125,
+        "RF-S1": 34.94813711160449
+      },
+      "rho_vs_B1": {
+        "HGB-S1": {
+          "estimate": 0.953990802940411,
+          "ci_95_percentile": [
+            0.9218069888523045,
+            1.0118427310404776
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        },
+        "RF-S1": {
+          "estimate": 0.9613903170533045,
+          "ci_95_percentile": [
+            0.9304314251172564,
+            1.0407494456322324
+          ],
+          "bloque_dias": 14,
+          "remuestreos": 2000,
+          "semilla": 42
+        }
+      },
+      "mediana_abs_cambio_predicho_real_HGB-S1": 0.25008707454079415,
+      "fraccion_signo_correcto_HGB-S1": 0.6987951807228916,
+      "mediana_abs_cambio_predicho_real_RF-S1": 0.2786637749124873,
+      "fraccion_signo_correcto_RF-S1": 0.7228915662650602
+    }
+  },
+  "cambios_extremos": {
+    "n": 151,
+    "fraccion_dias": 0.22271386430678466,
+    "umbral_percentil_95_train_cop_kwh": 60.75457799999996,
+    "modelos": {
+      "HGB-S1": {
+        "mediana_fraccion_cambio_real_capturada": 0.0930219535373072,
+        "fraccion_signo_correcto": 0.7615894039735099
+      },
+      "RF-S1": {
+        "mediana_fraccion_cambio_real_capturada": 0.08201181837403801,
+        "fraccion_signo_correcto": 0.8344370860927153
+      }
+    }
+  },
+  "matrices_direccion": {
+    "B1": {
+      "clases": [
+        "baja",
+        "estable",
+        "sube"
+      ],
+      "matriz_conteos": [
+        [
+          0,
+          252,
+          0
+        ],
+        [
+          0,
+          178,
+          0
+        ],
+        [
+          0,
+          248,
+          0
+        ]
+      ],
+      "matriz_normalizada_filas": [
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "exactitud": 0.26253687315634217,
+      "exactitud_balanceada": 0.3333333333333333,
+      "precision_por_clase": {
+        "baja": 0.0,
+        "estable": 0.26253687315634217,
+        "sube": 0.0
+      },
+      "exhaustividad_por_clase": {
+        "baja": 0.0,
+        "estable": 1.0,
+        "sube": 0.0
+      },
+      "f1_por_clase": {
+        "baja": 0.0,
+        "estable": 0.4158878504672897,
+        "sube": 0.0
+      },
+      "f1_macro": 0.13862928348909656
+    },
+    "HGB-S1": {
+      "clases": [
+        "baja",
+        "estable",
+        "sube"
+      ],
+      "matriz_conteos": [
+        [
+          46,
+          169,
+          37
+        ],
+        [
+          5,
+          148,
+          25
+        ],
+        [
+          15,
+          134,
+          99
+        ]
+      ],
+      "matriz_normalizada_filas": [
+        [
+          0.18253968253968253,
+          0.6706349206349206,
+          0.14682539682539683
+        ],
+        [
+          0.028089887640449437,
+          0.8314606741573034,
+          0.1404494382022472
+        ],
+        [
+          0.06048387096774194,
+          0.5403225806451613,
+          0.39919354838709675
+        ]
+      ],
+      "exactitud": 0.43215339233038347,
+      "exactitud_balanceada": 0.4710646350280276,
+      "precision_por_clase": {
+        "baja": 0.696969696969697,
+        "estable": 0.328159645232816,
+        "sube": 0.6149068322981367
+      },
+      "exhaustividad_por_clase": {
+        "baja": 0.18253968253968253,
+        "estable": 0.8314606741573034,
+        "sube": 0.39919354838709675
+      },
+      "f1_por_clase": {
+        "baja": 0.2893081761006289,
+        "estable": 0.47058823529411764,
+        "sube": 0.4841075794621027
+      },
+      "f1_macro": 0.41466799695228307
+    },
+    "RF-S1": {
+      "clases": [
+        "baja",
+        "estable",
+        "sube"
+      ],
+      "matriz_conteos": [
+        [
+          41,
+          191,
+          20
+        ],
+        [
+          3,
+          152,
+          23
+        ],
+        [
+          15,
+          134,
+          99
+        ]
+      ],
+      "matriz_normalizada_filas": [
+        [
+          0.1626984126984127,
+          0.7579365079365079,
+          0.07936507936507936
+        ],
+        [
+          0.016853932584269662,
+          0.8539325842696629,
+          0.12921348314606743
+        ],
+        [
+          0.06048387096774194,
+          0.5403225806451613,
+          0.39919354838709675
+        ]
+      ],
+      "exactitud": 0.4306784660766962,
+      "exactitud_balanceada": 0.4719415151183908,
+      "precision_por_clase": {
+        "baja": 0.6949152542372882,
+        "estable": 0.31865828092243187,
+        "sube": 0.6971830985915493
+      },
+      "exhaustividad_por_clase": {
+        "baja": 0.1626984126984127,
+        "estable": 0.8539325842696629,
+        "sube": 0.39919354838709675
+      },
+      "f1_por_clase": {
+        "baja": 0.26366559485530544,
+        "estable": 0.46412213740458014,
+        "sube": 0.5076923076923077
+      },
+      "f1_macro": 0.4118266799840644
+    }
+  }
+}

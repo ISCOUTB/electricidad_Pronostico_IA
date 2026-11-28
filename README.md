@@ -74,12 +74,24 @@ Comando para la suite completa: `python -m pytest` (en PowerShell, usar el ejecu
 
 Estos reportes usan artefactos guardados; `post_test_v2` lee `test.csv` solo para verificar fechas y valores reales, y ningún reporte o figura modifica ese archivo ni lo usa para entrenar. `explain` ajusta HGB-S1 solo con train para la importancia sobre validación y conserva fijo el precio-ancla.
 
+## Análisis exploratorio post hoc
+
+```powershell
+.\.venv\Scripts\python.exe -m src.evaluation.exploratory_post_test
+```
+
 ## Prototipo local
 
 La app carga el modelo y su tarjeta guardados; no consulta APIs ni reentrena.
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app\app.py
+```
+
+Para escuchar el servidor local en una dirección verificable:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app\app.py --server.headless=true --server.address=127.0.0.1 --server.port=8765
 ```
 
 ## Sensibilidad what-if (solo train y validación)
@@ -91,3 +103,9 @@ Usa los hiperparámetros HGB congelados y no vuelve a buscarlos.
 ```
 
 El argumento `--set` acepta `S0`, `S1` o `S2`; este comando no lee `test.csv`.
+
+## Cuadernos CRISP-ML(Q)
+
+```powershell
+.\.venv\Scripts\python.exe -m tools.build_notebooks
+```
