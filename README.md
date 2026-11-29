@@ -4,6 +4,7 @@ Proyecto final de Inteligencia Artificial — Ruta C: aprendizaje automático co
 
 # link de descarga del video de sustentacion 
 
+https://drive.google.com/file/d/1gnLVUvb0fwyUIwRR8tdhZLfniHpXj19U/view?usp=sharing 
 
 ## Estado
 
