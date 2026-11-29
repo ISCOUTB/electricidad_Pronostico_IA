@@ -2,6 +2,9 @@
 
 Proyecto final de Inteligencia Artificial — Ruta C: aprendizaje automático con CRISP-ML(Q).
 
+# link de descarga del video de sustentacion 
+
+
 ## Estado
 
 Preparación de datos para el pronóstico de precio de bolsa nacional diario. La propuesta del proyecto se encuentra en [`docs/propuesta.md`](docs/propuesta.md).
